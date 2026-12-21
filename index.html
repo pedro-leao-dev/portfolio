@@ -18,7 +18,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Navbar */
     .navbar {
       background-color: #141923;
       padding: 0.9rem 0;
@@ -34,14 +33,13 @@
       color: #cbd5e1 !important;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.2s;
     }
 
     .nav-link:hover { color: #ffffff !important; }
 
     /* Hero Carousel */
     .carousel-item {
-      height: 500px;
+      height: 480px;
       background-color: #0f172a;
       position: relative;
     }
@@ -50,12 +48,10 @@
       object-fit: cover;
       height: 100%;
       width: 100%;
-      opacity: 0.38;
+      opacity: 0.36;
     }
 
-    .carousel-caption {
-      bottom: 22%;
-    }
+    .carousel-caption { bottom: 20%; }
 
     .hero-badge {
       background-color: #0ea5e9;
@@ -68,10 +64,10 @@
       margin-bottom: 1rem;
     }
 
-    /* Profile Section */
+    /* Profile */
     .profile-avatar {
-      width: 190px;
-      height: 190px;
+      width: 185px;
+      height: 185px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid #0d6efd;
@@ -97,35 +93,6 @@
       height: 100%;
     }
 
-    .tech-box {
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-      height: 100%;
-    }
-
-    .tech-item {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    .tech-item:last-child { margin-bottom: 0; }
-
-    .tech-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
     .bg-soft { background-color: #f8fafc; }
 
     .section-eyebrow {
@@ -139,7 +106,6 @@
       margin-bottom: 0.75rem;
     }
 
-    /* Clean Cards */
     .clean-card {
       background-color: #ffffff;
       border: 1px solid #e5e7eb;
@@ -155,40 +121,46 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
     }
 
-    /* Project Cards */
-    .project-card-ui {
+    /* PDF Viewer */
+    .pdf-wrapper {
       background-color: #ffffff;
       border: 1px solid #e5e7eb;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      height: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .pdf-toolbar {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.85rem 1.25rem;
       display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .project-card-ui:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-    }
-
-    .project-card-img {
+    .pdf-frame {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
+      height: 650px;
+      border: none;
       background-color: #e2e8f0;
     }
 
-    .tag-soft {
-      font-size: 0.72rem;
+    .nav-pills .nav-link {
+      color: #334155 !important;
       font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      display: inline-block;
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      background-color: #e2e8f0;
     }
 
-    /* Contact Card */
+    .nav-pills .nav-link.active {
+      background-color: #0d6efd;
+      color: #ffffff !important;
+    }
+
     .contact-box {
       background-color: #ffffff;
       border: 1px solid #e5e7eb;
@@ -212,18 +184,21 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#">
-        Pedro Paulo Leão
-      </a>
+      <a class="navbar-brand" href="#">Pedro Paulo Leão</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto gap-lg-3">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
           <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
           <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cases">Cases</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolios-pdf">Portfólios (PDF)</a></li>
           <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <a href="CV_Pedro_Paulo_Leao.pdf" target="_blank" class="btn btn-primary btn-sm fw-semibold px-3">
+              <i class="bi bi-file-earmark-pdf me-1"></i> Baixar CV
+            </a>
+          </li>
         </ul>
       </div>
     </div>
@@ -231,46 +206,22 @@
 
   <!-- Hero Carousel -->
   <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-top: 56px;">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-    </div>
     <div class="carousel-inner">
       <div class="carousel-item active">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="Trade Marketing e Análise de Dados">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="Trade Marketing e Dados">
         <div class="carousel-caption">
           <span class="hero-badge">Portfólio Executivo</span>
           <h1 class="display-5 fw-bold mb-3">Trade Marketing, Retail Media &amp; Dados</h1>
           <p class="lead mb-4">Estratégia de Sell-In/Sell-Out, gestão de verbas, execução no PDV e análise de performance.</p>
-          <a href="#cases" class="btn btn-light fw-semibold px-4 py-2">Ver Cases de Resultado</a>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=80" alt="Execução de Canais B2B">
-        <div class="carousel-caption">
-          <span class="hero-badge">Execução em Canais</span>
-          <h1 class="display-5 fw-bold mb-3">Da Estratégia ao Ponto de Venda</h1>
-          <p class="lead mb-4">Ativações in-channel, calendário promocional, alinhamento com stakeholders comerciais e foco em ROI.</p>
-          <a href="#experiencia" class="btn btn-primary fw-semibold px-4 py-2">Conhecer Trajetória</a>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80" alt="Dashboards e KPIs">
-        <div class="carousel-caption">
-          <span class="hero-badge">Inteligência de Mercado</span>
-          <h1 class="display-5 fw-bold mb-3">Decisões Orientadas por Dados</h1>
-          <p class="lead mb-4">Dashboards de KPIs (ROAS, LTV, conversão), gestão de portfólio e otimização de budget.</p>
-          <a href="#contato" class="btn btn-light fw-semibold px-4 py-2">Entrar em Contato</a>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="#portfolios-pdf" class="btn btn-primary fw-semibold px-4 py-2">Ver Portfólios Completos</a>
+            <a href="CV_Pedro_Paulo_Leao.pdf" target="_blank" class="btn btn-light fw-semibold px-4 py-2">
+              <i class="bi bi-download me-1"></i> Baixar CV (PDF)
+            </a>
+          </div>
         </div>
       </div>
     </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
   </div>
 
   <!-- Perfil Profissional -->
@@ -291,7 +242,7 @@
             Profissional com sólida experiência em <strong>Trade Marketing B2B</strong>, <strong>Retail Media</strong>, gestão <em>end-to-end</em> de projetos complexos e estruturação de portfólios. Atuo conectando fabricante, distribuidores, varejo e áreas comerciais para maximizar ROI, Sell-In/Sell-Out e eficiência na execução no PDV — com decisões apoiadas em análise de dados e dashboards estratégicos.
           </p>
 
-          <div class="row g-3 mb-4">
+          <div class="row g-3">
             <div class="col-sm-6">
               <div class="info-card">
                 <div class="fw-bold small mb-1"><i class="bi bi-geo-alt-fill text-primary me-1"></i> Localização</div>
@@ -317,48 +268,12 @@
               </div>
             </div>
           </div>
-
-          <h5 class="fw-bold mb-3">Competências-Chave</h5>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <div class="tech-box">
-                <div class="tech-item">
-                  <div class="tech-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-shop-window"></i></div>
-                  <div><div class="fw-bold small">Trade Marketing &amp; PDV</div><div class="text-muted" style="font-size: 0.78rem;">Sell-In, Sell-Out, ativações e ruptura</div></div>
-                </div>
-                <div class="tech-item">
-                  <div class="tech-icon bg-success bg-opacity-10 text-success"><i class="bi bi-cash-coin"></i></div>
-                  <div><div class="fw-bold small">Budget &amp; ROI de Verbas</div><div class="text-muted" style="font-size: 0.78rem;">Alocação estratégica e incentivos</div></div>
-                </div>
-                <div class="tech-item">
-                  <div class="tech-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-megaphone-fill"></i></div>
-                  <div><div class="fw-bold small">Retail Media &amp; Digital</div><div class="text-muted" style="font-size: 0.78rem;">Full-Funnel, SEO/SEM e marketplaces</div></div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="tech-box">
-                <div class="tech-item">
-                  <div class="tech-icon bg-info bg-opacity-10 text-info"><i class="bi bi-bar-chart-line-fill"></i></div>
-                  <div><div class="fw-bold small">Análise de Dados &amp; KPIs</div><div class="text-muted" style="font-size: 0.78rem;">Power BI, ROAS, LTV e conversão</div></div>
-                </div>
-                <div class="tech-item">
-                  <div class="tech-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-people-fill"></i></div>
-                  <div><div class="fw-bold small">Interface com Stakeholders</div><div class="text-muted" style="font-size: 0.78rem;">Comercial, distribuidores e revendas</div></div>
-                </div>
-                <div class="tech-item">
-                  <div class="tech-icon bg-dark bg-opacity-10 text-dark"><i class="bi bi-cpu-fill"></i></div>
-                  <div><div class="fw-bold small">Tecnologia &amp; Automação</div><div class="text-muted" style="font-size: 0.78rem;">Python, HTML/CSS e ferramentas de IA</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experiência -->
+  <!-- Experiência Profissional -->
   <section id="experiencia" class="py-5 bg-soft">
     <div class="container py-3">
       <div class="text-center mb-5">
@@ -404,79 +319,69 @@
     </div>
   </section>
 
-  <!-- Cases em Destaque -->
-  <section id="cases" class="py-5">
+  <!-- Portfólios Completos em PDF -->
+  <section id="portfolios-pdf" class="py-5">
     <div class="container py-3">
-      <div class="text-center mb-5">
-        <span class="section-eyebrow">Resultados Comprovados</span>
-        <h2 class="fw-bold text-primary">Portfólio de Cases</h2>
-        <p class="text-muted">Clique em cada projeto para ver os detalhes das estratégias e entregas.</p>
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Apresentações Completas</span>
+        <h2 class="fw-bold text-primary">Portfólios Visuais (PDF)</h2>
+        <p class="text-muted">Navegue pelos materiais completos abaixo ou abra em tela cheia.</p>
       </div>
 
-      <div class="row g-4">
-        <!-- Case PositivoSEG -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="PositivoSEG" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-primary bg-opacity-10 text-primary">Trade B2B</span>
-                <span class="tag-soft bg-light text-secondary border">2024–2025</span>
+      <!-- Abas -->
+      <ul class="nav nav-pills justify-content-center gap-2 mb-4" id="pdfTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="positivo-tab" data-bs-toggle="pill" data-bs-target="#positivo-pane" type="button" role="tab">
+            <i class="bi bi-file-earmark-slides me-1"></i> Portfólio PositivoSEG
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="kanguru-tab" data-bs-toggle="pill" data-bs-target="#kanguru-pane" type="button" role="tab">
+            <i class="bi bi-file-earmark-slides me-1"></i> Portfólio Kanguru Mostarda
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="pdfTabsContent">
+        <!-- PDF PositivoSEG -->
+        <div class="tab-pane fade show active" id="positivo-pane" role="tabpanel">
+          <div class="pdf-wrapper">
+            <div class="pdf-toolbar">
+              <div>
+                <strong>Portfólio PositivoSEG / Securicenter</strong>
+                <span class="text-muted small ms-2">• 13 páginas (Trade B2B, PDV, Exposec, Fasgold)</span>
               </div>
-              <h5 class="fw-bold mb-2">PositivoSEG / Securicenter</h5>
-              <p class="text-muted small mb-3">
-                Sell-In/Sell-Out, evento Exposec, fachadas e showrooms (New Timer, Alpha Secure) e campanha Fasgold superando a meta de R$ 9.500 e atingindo <strong>R$ 15.925,43</strong>.
-              </p>
-              <div class="mt-auto d-grid">
-                <button class="btn btn-outline-primary btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#modalPositivo">
-                  Ver Detalhes do Case
-                </button>
+              <div class="d-flex gap-2">
+                <a href="portfolio-positivo.pdf" target="_blank" class="btn btn-sm btn-outline-primary fw-semibold">
+                  <i class="bi bi-box-arrow-up-right me-1"></i> Abrir em nova aba
+                </a>
+                <a href="portfolio-positivo.pdf" download class="btn btn-sm btn-primary fw-semibold">
+                  <i class="bi bi-download me-1"></i> Baixar PDF
+                </a>
               </div>
             </div>
+            <iframe src="portfolio-positivo.pdf#view=FitH" class="pdf-frame" title="Portfólio PositivoSEG"></iframe>
           </div>
         </div>
 
-        <!-- Case Grupo GPA -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Grupo GPA Retail Media" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-success bg-opacity-15 text-success">Retail Media</span>
-                <span class="tag-soft bg-light text-secondary border">2025–2026</span>
+        <!-- PDF Kanguru Mostarda -->
+        <div class="tab-pane fade" id="kanguru-pane" role="tabpanel">
+          <div class="pdf-wrapper">
+            <div class="pdf-toolbar">
+              <div>
+                <strong>Portfólio Kanguru Mostarda</strong>
+                <span class="text-muted small ms-2">• 11 páginas (Full-Funnel, Branding, Social, Display)</span>
               </div>
-              <h5 class="fw-bold mb-2">Hub Retail Media — Grupo GPA</h5>
-              <p class="text-muted small mb-3">
-                Gestão end-to-end da verba de Trade no marketplace do Mercado Livre com tratamento de <em>first-party data</em> e dashboards de ROAS, LTV e conversão.
-              </p>
-              <div class="mt-auto d-grid">
-                <button class="btn btn-outline-primary btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#modalGPA">
-                  Ver Detalhes do Case
-                </button>
+              <div class="d-flex gap-2">
+                <a href="portfolio-kanguru.pdf" target="_blank" class="btn btn-sm btn-outline-primary fw-semibold">
+                  <i class="bi bi-box-arrow-up-right me-1"></i> Abrir em nova aba
+                </a>
+                <a href="portfolio-kanguru.pdf" download class="btn btn-sm btn-primary fw-semibold">
+                  <i class="bi bi-download me-1"></i> Baixar PDF
+                </a>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Case Kanguru Mostarda -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Kanguru Mostarda" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-warning bg-opacity-15 text-dark">Full-Funnel</span>
-                <span class="tag-soft bg-light text-secondary border">2021–2023</span>
-              </div>
-              <h5 class="fw-bold mb-2">Kanguru Mostarda</h5>
-              <p class="text-muted small mb-3">
-                Estratégia Full-Funnel, SEO/SEM, Google Display, campanhas de conversão no site, branding ("Proteção em Dobro"), vídeo e diversidade.
-              </p>
-              <div class="mt-auto d-grid">
-                <button class="btn btn-outline-primary btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#modalKanguru">
-                  Ver Detalhes do Case
-                </button>
-              </div>
-            </div>
+            <iframe src="portfolio-kanguru.pdf#view=FitH" class="pdf-frame" title="Portfólio Kanguru Mostarda"></iframe>
           </div>
         </div>
       </div>
@@ -513,77 +418,12 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="text-center">
     <div class="container">
       <div class="fw-semibold text-white mb-1">© 2026 Pedro Paulo Leão Fernandes — Portfólio Profissional</div>
       <div>Trade Marketing • Retail Media • Análise de Dados</div>
     </div>
   </footer>
-
-  <!-- Modal PositivoSEG -->
-  <div class="modal fade" id="modalPositivo" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">PositivoSEG / Securicenter — Trade Marketing B2B</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-secondary">
-          <ul class="d-grid gap-2 mb-3">
-            <li><strong>Trade &amp; PDV:</strong> renovação de fachada da <em>Revenda New Timer</em>, desenvolvimento do showroom <em>Alpha Secure</em> e estruturação de equipe de promotores consultivos.</li>
-            <li><strong>Exposec:</strong> produção completa do estande, seleção de fornecedores, caravanas de parceiros, sorteios, assessoria de imprensa e cobertura audiovisual.</li>
-            <li><strong>Campanha Fasgold:</strong> ação dupla ("Comprou, Ganhou!" + "Vendeu, Ganhou!") superando a meta de R$ 9.500 e atingindo <strong>R$ 15.925,43</strong> (167% da meta).</li>
-            <li><strong>Conteúdo &amp; Treinamentos:</strong> quadro "Sabia disso?", vídeos cases oficiais e agenda de capacitação técnica com fabricantes parceiros.</li>
-          </ul>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-sm btn-primary"><i class="bi bi-play-circle me-1"></i>Vídeo Case 1</a>
-            <a href="https://www.youtube.com/watch?v=1hXU5hQgdiE" target="_blank" class="btn btn-sm btn-primary"><i class="bi bi-play-circle me-1"></i>Vídeo Case 2</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal GPA -->
-  <div class="modal fade" id="modalGPA" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Grupo GPA — Hub de Retail Media &amp; Performance</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-secondary">
-          <ul class="d-grid gap-2 mb-0">
-            <li><strong>Gestão End-to-End:</strong> liderança do hub de Retail Media do Grupo GPA no marketplace do Mercado Livre, com foco na otimização da verba de Trade.</li>
-            <li><strong>Análise de Dados:</strong> tratamento e interpretação de grandes volumes de dados de vendas, <em>first-party data</em> e comportamento do shopper.</li>
-            <li><strong>Dashboards &amp; Funil:</strong> desenvolvimento de painéis de performance acompanhando <strong>ROAS, LTV e conversão</strong> para apoiar decisões comerciais.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Kanguru Mostarda -->
-  <div class="modal fade" id="modalKanguru" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Kanguru Mostarda — Marketing Digital Full-Funnel</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-secondary">
-          <ul class="d-grid gap-2 mb-0">
-            <li><strong>Site &amp; Conversão:</strong> banners de carrossel da home e peças de confiança (parcelamento 12x, frete grátis a partir de R$ 100 e compra segura).</li>
-            <li><strong>Branding ("Proteção em Dobro"):</strong> ação de cuidado enviando sachê de álcool em gel de cortesia em cada compra.</li>
-            <li><strong>Social Media, Stories &amp; Idea Pins:</strong> Instagram, Facebook e Pinterest, incluindo campanha de primeira compra (cupom <code>KANGU10</code>).</li>
-            <li><strong>Rede Display do Google &amp; Vídeos:</strong> modelos de anúncios de conversão e vídeos para YouTube, Instagram, Facebook, Pinterest e TikTok.</li>
-            <li><strong>Diversidade &amp; Inclusão:</strong> campanhas <em>"Super capaz"</em>, <em>"Diferente como a gente"</em> e <em>"Somos Muitos, Somos Um!"</em>.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
