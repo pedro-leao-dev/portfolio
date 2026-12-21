@@ -9,130 +9,293 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --bg-card: #131a2a;
-      --border-color: #1f2a44;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --bg-dark: #070b14;
+      --bg-surface: rgba(17, 25, 42, 0.72);
+      --bg-surface-hover: rgba(23, 34, 58, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(59, 130, 246, 0.5);
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
 
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(6, 182, 212, 0.10) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
       color: var(--text-main);
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
+    /* Navbar */
     .navbar {
-      background-color: rgba(11, 15, 25, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 0;
     }
 
     .navbar-brand {
       font-weight: 800;
-      letter-spacing: -0.5px;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
     }
 
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: #fff !important; }
+
+    /* Hero */
     .hero {
-      padding: 120px 0 80px;
-      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 45%);
+      padding: 135px 0 85px;
+      position: relative;
     }
 
-    .badge-accent {
-      background-color: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
-    .section-title {
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-amber {
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1), border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      background: var(--bg-surface-hover);
+    }
+
+    /* KPI Grid */
+    .kpi-card {
+      padding: 1.5rem;
+      border-radius: 16px;
+      background: rgba(17, 25, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      height: 100%;
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Section Header */
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 2rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-gradient:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #f8fafc;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.75rem 1.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Filter Pills */
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    /* Project Banner Accent */
+    .project-banner {
+      height: 110px;
+      border-radius: 16px 16px 0 0;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: relative;
+      overflow: hidden;
+    }
+
+    .banner-positivo { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+    .banner-kanguru { background: linear-gradient(135deg, #d97706, #b45309); }
+    .banner-gpa { background: linear-gradient(135deg, #0d9488, #115e59); }
+    .banner-python { background: linear-gradient(135deg, #4f46e5, #312e81); }
+
+    .tag-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
       display: inline-block;
     }
 
-    .section-title::after {
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
       content: '';
       position: absolute;
-      left: 0;
-      bottom: -8px;
-      width: 50px;
-      height: 3px;
-      background-color: var(--accent);
-      border-radius: 2px;
-    }
-
-    .custom-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .custom-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .timeline {
-      border-left: 2px solid var(--border-color);
-      padding-left: 1.5rem;
-      margin-left: 0.5rem;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, #3b82f6, #06b6d4, transparent);
     }
 
     .timeline-item {
       position: relative;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
-    .timeline-item::before {
-      content: '';
+    .timeline-dot {
       position: absolute;
-      left: -1.95rem;
-      top: 0.35rem;
-      width: 12px;
-      height: 12px;
+      left: -2rem;
+      top: 1.35rem;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background-color: var(--accent);
-      border: 2px solid var(--bg-dark);
+      background: var(--bg-dark);
+      border: 3px solid var(--accent-blue);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
     }
 
-    .skill-pill {
-      background-color: #1a2338;
-      color: #e2e8f0;
-      border: 1px solid var(--border-color);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.875rem;
-      display: inline-block;
-      margin: 0.25rem;
+    /* Modal Dark */
+    .modal-content {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      color: var(--text-main);
     }
 
-    .btn-accent {
-      background-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      border: none;
+    .modal-header, .modal-footer {
+      border-color: var(--border-subtle);
     }
 
-    .btn-accent:hover {
-      background-color: var(--accent-hover);
-      color: #fff;
-    }
+    .btn-close { filter: invert(1); }
 
-    .text-muted-custom {
-      color: var(--text-muted);
-    }
+    .text-muted-custom { color: var(--text-muted); }
 
     footer {
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid var(--border-subtle);
       padding: 2.5rem 0;
     }
   </style>
@@ -142,17 +305,21 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#">Pedro Leão<span class="text-primary">.</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <a class="navbar-brand" href="#">
+        Pedro Leão<span class="gradient-text">.</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto gap-2">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
           <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projetos">Cases</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cases">Portfólio</a></li>
           <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
           <li class="nav-item"><a class="nav-link" href="#formacao">Formação</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <a href="#contato" class="btn btn-sm btn-gradient px-3 py-2">Falar comigo</a>
+          </li>
         </ul>
       </div>
     </div>
@@ -163,70 +330,99 @@
     <div class="container">
       <div class="row align-items-center g-5">
         <div class="col-lg-8">
-          <span class="badge badge-accent rounded-pill px-3 py-2 mb-3">
-            <i class="bi bi-geo-alt-fill me-1"></i> Campinas - SP • Disponível para novos desafios
-          </span>
-          <h1 class="display-4 fw-bold mb-3">Pedro Paulo Leão Fernandes</h1>
-          <h2 class="h4 text-primary fw-semibold mb-4">
-            Gestão de Projetos, Portfólio &amp; Análise de Dados | Desenvolvimento de Sistemas
-          </h2>
-          <p class="lead text-muted-custom mb-4">
-            Profissional com sólida experiência em gestão end-to-end de projetos complexos, estruturação de portfólios, Trade Marketing B2B e construção de dashboards estratégicos (KPIs/Power BI), unindo estratégia de negócios com tecnologia.
+          <div class="status-pill mb-4">
+            <span class="status-dot"></span>
+            Campinas - SP • Aberto a oportunidades
+          </div>
+          <h1 class="hero-title mb-3">
+            Pedro Paulo <br>
+            <span class="gradient-text">Leão Fernandes</span>
+          </h1>
+          <p class="h5 text-light fw-semibold mb-3">
+            Gestão de Projetos, Portfólio &amp; Análise de Dados <span class="text-muted-custom">|</span> Desenvolvimento de Sistemas
+          </p>
+          <p class="lead text-muted-custom mb-4" style="max-width: 650px;">
+            Profissional focado em gestão <em>end-to-end</em> de projetos complexos, Trade Marketing B2B, Retail Media e dashboards estratégicos (KPIs/Power BI), unindo visão comercial e inteligência de dados.
           </p>
           <div class="d-flex flex-wrap gap-3">
-            <a href="#projetos" class="btn btn-accent btn-lg px-4">
-              <i class="bi bi-briefcase-fill me-2"></i>Ver Cases de Destaque
+            <a href="#cases" class="btn btn-gradient">
+              <i class="bi bi-grid-fill me-2"></i>Explorar Cases
             </a>
-            <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-outline-light btn-lg px-4">
-              <i class="bi bi-linkedin me-2"></i>LinkedIn
+            <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-glass">
+              <i class="bi bi-linkedin me-2 text-info"></i>LinkedIn
             </a>
-            <a href="https://github.com/pedro-leao-dev" target="_blank" class="btn btn-outline-secondary btn-lg px-4 text-light">
+            <a href="https://github.com/pedro-leao-dev" target="_blank" class="btn btn-glass">
               <i class="bi bi-github me-2"></i>GitHub
             </a>
           </div>
         </div>
+
+        <!-- KPIs -->
         <div class="col-lg-4">
-          <div class="custom-card p-4">
-            <h5 class="fw-bold mb-3"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Destaques</h5>
-            <ul class="list-unstyled text-muted-custom mb-0 d-grid gap-3">
-              <li><strong class="text-light d-block">+4 anos</strong> atuando em Marketing Digital, Trade B2B e Retail Media</li>
-              <li><strong class="text-light d-block">R$ 15.925,43</strong> alcançados em campanha B2B Fasgold (meta R$ 9.500)</li>
-              <li><strong class="text-light d-block">Mackenzie &amp; Etec</strong> Publicidade e Propaganda + Desenvolvimento de Sistemas</li>
-              <li><strong class="text-light d-block">Insper • USP • Google</strong> Certificações em Analytics, Ads e Marketing Analítico</li>
-            </ul>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="kpi-card">
+                <div class="kpi-value gradient-text">+4 anos</div>
+                <div class="small text-muted-custom">Marketing Digital, Trade B2B &amp; Retail Media</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="kpi-card">
+                <div class="kpi-value gradient-amber">167%</div>
+                <div class="small text-muted-custom">Da meta batida na campanha Fasgold (R$ 15,9k)</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="kpi-card">
+                <div class="kpi-value text-light">5+</div>
+                <div class="small text-muted-custom">Certificações (Insper, USP, Google, Udemy)</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="kpi-card">
+                <div class="kpi-value text-info">ETEC</div>
+                <div class="small text-muted-custom">Desenv. de Sistemas (previsão 11/2027)</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Sobre -->
+  <!-- Sobre & Skills -->
   <section id="sobre" class="py-5">
     <div class="container">
-      <h2 class="section-title">Sobre Mim</h2>
-      <div class="row g-4">
+      <div class="row g-4 align-items-stretch">
         <div class="col-lg-7">
-          <p class="text-muted-custom fs-5">
-            Atuo na interseção entre <strong>negócios, marketing e análise de dados</strong>. Tenho histórico em implantação de ecossistemas digitais, alinhamento com múltiplos stakeholders comerciais/operacionais e otimização de verbas com foco em ROI.
-          </p>
-          <p class="text-muted-custom">
-            Atualmente estou cursando <strong>Desenvolvimento de Sistemas na ETEC Conselheiro Antônio Prado</strong> (formação prevista para 11/2027), fortalecendo minha base técnica para atuar em Gestão de Projetos, Portfólio, Análise de Dados e Estágio em TI.
-          </p>
+          <div class="glass-card p-4 p-lg-5 h-100">
+            <span class="section-eyebrow">Perfil Profissional</span>
+            <h2 class="section-title mb-3">Estratégia, Dados e Tecnologia</h2>
+            <p class="text-muted-custom mb-3">
+              Atuo na implantação de ecossistemas digitais, alinhamento com múltiplos stakeholders comerciais e operacionais e otimização de verbas baseada em dados. Tenho vivência prática conduzindo desde o planejamento estratégico até a execução de campanhas B2B, varejo digital e eventos de grande porte.
+            </p>
+            <p class="text-muted-custom mb-0">
+              Formado em Publicidade e Propaganda pela <strong>Universidade Presbiteriana Mackenzie</strong> e cursando <strong>Desenvolvimento de Sistemas na ETEC Conselheiro Antônio Prado</strong>, direciono minha atuação para Gestão de Projetos, Portfólio, Análise de Dados e Estágio em TI.
+            </p>
+          </div>
         </div>
         <div class="col-lg-5">
-          <div class="custom-card p-4">
-            <h6 class="text-uppercase text-primary fw-bold mb-3">Principais Skills</h6>
-            <div>
-              <span class="skill-pill">Gestão de Projetos</span>
-              <span class="skill-pill">Coordenação de Portfólio</span>
-              <span class="skill-pill">Análise de Dados</span>
-              <span class="skill-pill">Dashboards &amp; KPIs</span>
-              <span class="skill-pill">Trade Marketing B2B</span>
-              <span class="skill-pill">Retail Media</span>
-              <span class="skill-pill">SEO / SEM</span>
-              <span class="skill-pill">CRM</span>
-              <span class="skill-pill">Automação &amp; IA</span>
-              <span class="skill-pill">Python / HTML / CSS</span>
+          <div class="glass-card p-4 p-lg-5 h-100">
+            <span class="section-eyebrow">Competências</span>
+            <h4 class="fw-bold mb-3">Hard &amp; Business Skills</h4>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-chip">Gestão de Projetos</span>
+              <span class="tag-chip">Coordenação de Portfólio</span>
+              <span class="tag-chip">Cronogramas &amp; Riscos</span>
+              <span class="tag-chip">Análise de Dados</span>
+              <span class="tag-chip">Dashboards &amp; KPIs</span>
+              <span class="tag-chip">Retail Media</span>
+              <span class="tag-chip">Trade Marketing B2B</span>
+              <span class="tag-chip">SEO / SEM</span>
+              <span class="tag-chip">Google Analytics &amp; Ads</span>
+              <span class="tag-chip">CRM</span>
+              <span class="tag-chip">Automação &amp; IA</span>
+              <span class="tag-chip">Python / HTML / CSS</span>
             </div>
           </div>
         </div>
@@ -234,133 +430,208 @@
     </div>
   </section>
 
-  <!-- Projetos & Cases -->
-  <section id="projetos" class="py-5">
+  <!-- Cases & Portfólio -->
+  <section id="cases" class="py-5">
     <div class="container">
-      <h2 class="section-title">Cases &amp; Projetos</h2>
-      <div class="row g-4">
-        <!-- Case PositivoSEG -->
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="badge bg-primary">Trade Marketing B2B</span>
-              <small class="text-muted-custom">2024 – 2025</small>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="section-eyebrow">Projetos Selecionados</span>
+          <h2 class="section-title mb-0">Portfólio &amp; Cases</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2" id="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="marketing">Marketing &amp; Trade</button>
+          <button class="filter-btn" data-filter="dados">Retail Media &amp; Dados</button>
+          <button class="filter-btn" data-filter="tech">Tech &amp; Código</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="projects-grid">
+        <!-- PositivoSEG -->
+        <div class="col-md-6 project-card" data-category="marketing">
+          <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+            <div class="project-banner banner-positivo">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-light text-dark fw-bold">Trade Marketing B2B</span>
+                <span class="small text-white-50 fw-semibold">2024 – 2025</span>
+              </div>
+              <h4 class="fw-bold text-white mb-0">PositivoSEG / Securicenter</h4>
             </div>
-            <h4 class="fw-bold">PositivoSEG / Securicenter</h4>
-            <p class="text-muted-custom">
-              Liderança completa de estratégias Sell-In e Sell-Out no canal indireto de segurança eletrônica: ambientação de PDV (fachada Revenda New Timer e showroom Alpha Secure), treinamentos técnicos, eventos e campanhas de incentivo.
-            </p>
-            <ul class="text-muted-custom small mb-4">
-              <li><strong>Exposec:</strong> produção de estande, caravanas de parceiros, assessoria de imprensa e cobertura audiovisual.</li>
-              <li><strong>Campanha Fasgold:</strong> ação "Comprou, Ganhou!" + "Vendeu, Ganhou!" superando a meta de R$ 9.500 e atingindo <strong>R$ 15.925,43</strong>.</li>
-              <li><strong>Conteúdo:</strong> criação do quadro "Sabia disso?" e direção de vídeos cases oficiais.</li>
-            </ul>
-            <div class="mt-auto d-flex flex-wrap gap-2">
-              <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-sm btn-outline-primary">
-                <i class="bi bi-play-circle me-1"></i>Vídeo Case 1
-              </a>
-              <a href="https://www.youtube.com/watch?v=1hXU5hQgdiE" target="_blank" class="btn btn-sm btn-outline-primary">
-                <i class="bi bi-play-circle me-1"></i>Vídeo Case 2
-              </a>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <p class="text-muted-custom mb-3">
+                Ciclo completo de Sell-In e Sell-Out em segurança eletrônica: eventos B2B (<strong>Exposec</strong>), fachadas e showrooms (New Timer, Alpha Secure), campanhas de incentivo e treinamentos técnicos.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="tag-chip">Exposec</span>
+                <span class="tag-chip">PDV &amp; Showroom</span>
+                <span class="tag-chip">ROI R$ 15,9k</span>
+                <span class="tag-chip">Vídeos Cases</span>
+              </div>
+              <div class="mt-auto d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-gradient" data-bs-toggle="modal" data-bs-target="#modalPositivo">
+                  Ver Detalhes
+                </button>
+                <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-sm btn-glass">
+                  <i class="bi bi-play-circle me-1"></i>Case 1
+                </a>
+                <a href="https://www.youtube.com/watch?v=1hXU5hQgdiE" target="_blank" class="btn btn-sm btn-glass">
+                  <i class="bi bi-play-circle me-1"></i>Case 2
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Case Kanguru Mostarda -->
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="badge bg-warning text-dark">Marketing Digital Full-Funnel</span>
-              <small class="text-muted-custom">2021 – 2023</small>
+        <!-- Kanguru Mostarda -->
+        <div class="col-md-6 project-card" data-category="marketing">
+          <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+            <div class="project-banner banner-kanguru">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-dark text-warning fw-bold">Full-Funnel Digital</span>
+                <span class="small text-white-50 fw-semibold">2021 – 2023</span>
+              </div>
+              <h4 class="fw-bold text-white mb-0">Kanguru Mostarda</h4>
             </div>
-            <h4 class="fw-bold">Kanguru Mostarda</h4>
-            <p class="text-muted-custom">
-              Gestão de estratégia Full-Funnel de Marketing Digital como Analista Pleno, liderando planejamento de campanhas, gestão de portfólio de produtos e otimização contínua de performance.
-            </p>
-            <ul class="text-muted-custom small mb-4">
-              <li>Planejamento e execução de campanhas integradas de <strong>SEO e SEM</strong>.</li>
-              <li>Monitoramento de KPIs e criação de <strong>dashboards estratégicos</strong> para ganho de eficiência e ROI.</li>
-              <li>Gestão de portfólio digital voltada à performance comercial.</li>
-            </ul>
-            <div class="mt-auto">
-              <span class="badge bg-secondary bg-opacity-25 text-light border border-secondary">Portfólio detalhado disponível sob consulta</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Tech: Controle Nível de Água -->
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="badge bg-success">Desenvolvimento • Python</span>
-              <small class="text-muted-custom">ETEC DS</small>
-            </div>
-            <h4 class="fw-bold">Controle de Nível de Água</h4>
-            <p class="text-muted-custom">
-              Script em Python para monitoramento de reservatório de água com feedback visual em terminal utilizando a biblioteca <code>colorama</code>.
-            </p>
-            <div class="mt-auto">
-              <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-sm btn-outline-light">
-                <i class="bi bi-github me-1"></i>Ver Repositório
-              </a>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <p class="text-muted-custom mb-3">
+                Estratégia Full-Funnel de Marketing Digital: otimização de conversão no site, SEO/SEM, Google Display, campanhas de branding (<strong>"Proteção em Dobro"</strong>), vídeo e diversidade.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="tag-chip">SEO / SEM</span>
+                <span class="tag-chip">Google Display</span>
+                <span class="tag-chip">Social &amp; Pinterest</span>
+                <span class="tag-chip">Branding &amp; D&amp;I</span>
+              </div>
+              <div class="mt-auto">
+                <button class="btn btn-sm btn-gradient" data-bs-toggle="modal" data-bs-target="#modalKanguru">
+                  Ver Detalhes
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Case Tech: Grupo GPA -->
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="badge bg-info text-dark">Retail Media &amp; Dados</span>
-              <small class="text-muted-custom">2025 – 2026</small>
+        <!-- Grupo GPA -->
+        <div class="col-md-6 project-card" data-category="dados">
+          <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+            <div class="project-banner banner-gpa">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-light text-dark fw-bold">Retail Media &amp; Dados</span>
+                <span class="small text-white-50 fw-semibold">2025 – 2026</span>
+              </div>
+              <h4 class="fw-bold text-white mb-0">Hub Retail Media — Grupo GPA</h4>
             </div>
-            <h4 class="fw-bold">Hub Retail Media — Grupo GPA</h4>
-            <p class="text-muted-custom">
-              Gestão end-to-end do hub de Retail Media no marketplace do Mercado Livre, focado em otimização da verba de Trade e análise de dados em larga escala.
-            </p>
-            <ul class="text-muted-custom small mb-0">
-              <li>Análise de vendas, <em>first-party data</em> e comportamento do shopper.</li>
-              <li>Dashboards de performance (<strong>ROAS, LTV e conversão</strong>) e otimização de funil.</li>
-            </ul>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <p class="text-muted-custom mb-3">
+                Gestão end-to-end do hub de Retail Media no marketplace do <strong>Mercado Livre</strong>, com tratamento de grandes volumes de <em>first-party data</em> e dashboards de ROAS, LTV e conversão.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="tag-chip">Mercado Livre</span>
+                <span class="tag-chip">ROAS &amp; LTV</span>
+                <span class="tag-chip">First-Party Data</span>
+              </div>
+              <div class="mt-auto">
+                <span class="small text-info fw-semibold"><i class="bi bi-bar-chart-line me-1"></i>Foco em otimização de verba de Trade</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projeto Python -->
+        <div class="col-md-6 project-card" data-category="tech">
+          <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+            <div class="project-banner banner-python">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-light text-dark fw-bold">Python • ETEC DS</span>
+                <span class="small text-white-50 fw-semibold">GitHub</span>
+              </div>
+              <h4 class="fw-bold text-white mb-0">Controle de Nível de Água</h4>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <p class="text-muted-custom mb-3">
+                Aplicação em Python para monitoramento de reservatório de água com alertas visuais em terminal utilizando a biblioteca <code>colorama</code>.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Colorama</span>
+                <span class="tag-chip">Lógica de Programação</span>
+              </div>
+              <div class="mt-auto">
+                <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-sm btn-glass">
+                  <i class="bi bi-github me-2"></i>Ver Código no GitHub
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experiência Profissional -->
+  <!-- Experiência -->
   <section id="experiencia" class="py-5">
     <div class="container">
+      <span class="section-eyebrow">Trajetória</span>
       <h2 class="section-title">Experiência Profissional</h2>
       <div class="timeline">
         <div class="timeline-item">
-          <h5 class="fw-bold mb-1">Especialista em Estratégia de Mercado e Canais (Freelancer) <span class="text-primary">| Confidencial</span></h5>
-          <small class="text-muted-custom d-block mb-2">05/2026 – Atual</small>
-          <p class="text-muted-custom mb-0">Liderança end-to-end da implantação de nova Plataforma de Mídia e ecossistema digital, Go-To-Market, mídia kits e dashboards analíticos de KPIs.</p>
+          <span class="timeline-dot"></span>
+          <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+              <h5 class="fw-bold mb-0">Especialista em Estratégia de Mercado e Canais (Freelancer)</h5>
+              <span class="badge bg-primary bg-opacity-25 text-info">05/2026 – Atual</span>
+            </div>
+            <div class="small text-primary fw-semibold mb-2">Confidencial</div>
+            <p class="text-muted-custom mb-0">Liderança end-to-end da implantação de nova Plataforma de Mídia e ecossistema digital, Go-To-Market, mídia kits e dashboards analíticos de KPIs.</p>
+          </div>
         </div>
 
         <div class="timeline-item">
-          <h5 class="fw-bold mb-1">Analista Sênior de Retail Media e Performance <span class="text-primary">| Grupo GPA</span></h5>
-          <small class="text-muted-custom d-block mb-2">07/2025 – 01/2026</small>
-          <p class="text-muted-custom mb-0">Gestão do hub de Retail Media no Mercado Livre, análise de first-party data e dashboards de ROAS, LTV e conversão.</p>
+          <span class="timeline-dot"></span>
+          <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+              <h5 class="fw-bold mb-0">Analista Sênior de Retail Media e Performance</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-light">07/2025 – 01/2026</span>
+            </div>
+            <div class="small text-primary fw-semibold mb-2">Grupo GPA</div>
+            <p class="text-muted-custom mb-0">Gestão do hub de Retail Media no Mercado Livre, análise de first-party data e dashboards preditivos de ROAS, LTV e conversão.</p>
+          </div>
         </div>
 
         <div class="timeline-item">
-          <h5 class="fw-bold mb-1">Analista Sênior de Trade Marketing B2B e Canais <span class="text-primary">| Positivo Tecnologia</span></h5>
-          <small class="text-muted-custom d-block mb-2">01/2024 – 05/2025</small>
-          <p class="text-muted-custom mb-0">Gestão completa de Sell-In/Sell-Out na Securicenter, controle de budget/ROI, eventos B2B (Exposec), treinamentos técnicos e PDV.</p>
+          <span class="timeline-dot"></span>
+          <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+              <h5 class="fw-bold mb-0">Analista Sênior de Trade Marketing B2B e Canais</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-light">01/2024 – 05/2025</span>
+            </div>
+            <div class="small text-primary fw-semibold mb-2">Positivo Tecnologia (Securicenter)</div>
+            <p class="text-muted-custom mb-0">Gestão completa de Sell-In/Sell-Out, controle de budget/ROI, eventos B2B (Exposec), treinamentos técnicos e PDV.</p>
+          </div>
         </div>
 
         <div class="timeline-item">
-          <h5 class="fw-bold mb-1">Analista de Marketing Digital Pleno <span class="text-primary">| Kanguru Mostarda</span></h5>
-          <small class="text-muted-custom d-block mb-2">09/2021 – 10/2023</small>
-          <p class="text-muted-custom mb-0">Estratégia Full-Funnel, gestão de portfólio de produtos, SEO/SEM e dashboards estratégicos de performance.</p>
+          <span class="timeline-dot"></span>
+          <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+              <h5 class="fw-bold mb-0">Analista de Marketing Digital Pleno</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-light">09/2021 – 10/2023</span>
+            </div>
+            <div class="small text-primary fw-semibold mb-2">Kanguru Mostarda</div>
+            <p class="text-muted-custom mb-0">Estratégia Full-Funnel, gestão de portfólio de produtos, SEO/SEM, Google Display, branding e dashboards de ROI.</p>
+          </div>
         </div>
 
         <div class="timeline-item">
-          <h5 class="fw-bold mb-1">Estagiário de Projetos Especiais <span class="text-primary">| Rádio Novabrasil FM</span></h5>
-          <small class="text-muted-custom d-block mb-2">01/2021 – 01/2022</small>
-          <p class="text-muted-custom mb-0">Gestão de cronogramas, projetos de branded content, reports de pós-venda e suporte a eventos presenciais.</p>
+          <span class="timeline-dot"></span>
+          <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+              <h5 class="fw-bold mb-0">Estagiário de Projetos Especiais</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-light">01/2021 – 01/2022</span>
+            </div>
+            <div class="small text-primary fw-semibold mb-2">Rádio Novabrasil FM</div>
+            <p class="text-muted-custom mb-0">Gestão de cronogramas, projetos de branded content, reports de pós-venda, mídia kits e logística de eventos.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -371,33 +642,52 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-6">
-          <h2 class="section-title">Formação</h2>
-          <div class="custom-card p-4 mb-3">
-            <h6 class="fw-bold mb-1">Desenvolvimento de Sistemas</h6>
-            <p class="text-primary small mb-1">ETEC — Conselheiro Antônio Prado</p>
-            <small class="text-muted-custom">Cursando • Previsão de conclusão: 11/2027</small>
-          </div>
-          <div class="custom-card p-4 mb-3">
-            <h6 class="fw-bold mb-1">MBA em Digital Business</h6>
-            <p class="text-primary small mb-1">Universidade de São Paulo (USP)</p>
-            <small class="text-muted-custom">Interrompido em 06/2026 • Carga horária concluída: 1/3</small>
-          </div>
-          <div class="custom-card p-4">
-            <h6 class="fw-bold mb-1">Bacharelado em Publicidade e Propaganda</h6>
-            <p class="text-primary small mb-1">Universidade Presbiteriana Mackenzie</p>
-            <small class="text-muted-custom">Concluído: 11/2021</small>
+          <span class="section-eyebrow">Educação</span>
+          <h2 class="section-title">Formação Acadêmica</h2>
+          <div class="d-grid gap-3">
+            <div class="glass-card p-4">
+              <h6 class="fw-bold mb-1">Desenvolvimento de Sistemas</h6>
+              <div class="text-info small fw-semibold mb-1">ETEC — Conselheiro Antônio Prado</div>
+              <small class="text-muted-custom">Cursando • Previsão de conclusão: 11/2027</small>
+            </div>
+            <div class="glass-card p-4">
+              <h6 class="fw-bold mb-1">MBA em Digital Business</h6>
+              <div class="text-info small fw-semibold mb-1">Universidade de São Paulo (USP)</div>
+              <small class="text-muted-custom">Interrompido em 06/2026 • Carga horária concluída: 1/3</small>
+            </div>
+            <div class="glass-card p-4">
+              <h6 class="fw-bold mb-1">Bacharelado em Publicidade e Propaganda</h6>
+              <div class="text-info small fw-semibold mb-1">Universidade Presbiteriana Mackenzie</div>
+              <small class="text-muted-custom">Concluído: 11/2021</small>
+            </div>
           </div>
         </div>
 
         <div class="col-lg-6">
+          <span class="section-eyebrow">Qualificações</span>
           <h2 class="section-title">Certificações</h2>
-          <div class="custom-card p-4">
-            <ul class="list-unstyled mb-0 d-grid gap-3 text-muted-custom">
-              <li><i class="bi bi-patch-check-fill text-primary me-2"></i><strong class="text-light">Marketing Analítico</strong> — Insper</li>
-              <li><i class="bi bi-patch-check-fill text-primary me-2"></i><strong class="text-light">Marketing Digital</strong> — Universidade de São Paulo (USP)</li>
-              <li><i class="bi bi-patch-check-fill text-primary me-2"></i><strong class="text-light">Certificação em Google Analytics</strong> — Google</li>
-              <li><i class="bi bi-patch-check-fill text-primary me-2"></i><strong class="text-light">Certificação em Métricas do Google Ads</strong> — Google</li>
-              <li><i class="bi bi-patch-check-fill text-primary me-2"></i><strong class="text-light">CRM — Gestão do Relacionamento com o Cliente</strong> — Udemy</li>
+          <div class="glass-card p-4">
+            <ul class="list-unstyled d-grid gap-3 mb-0 text-muted-custom">
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                <div><strong class="text-light d-block">Marketing Analítico</strong><small>Insper</small></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                <div><strong class="text-light d-block">Marketing Digital</strong><small>Universidade de São Paulo (USP)</small></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                <div><strong class="text-light d-block">Google Analytics</strong><small>Google</small></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                <div><strong class="text-light d-block">Métricas do Google Ads</strong><small>Google</small></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill text-info fs-5"></i>
+                <div><strong class="text-light d-block">CRM — Gestão do Relacionamento com o Cliente</strong><small>Udemy</small></div>
+              </li>
             </ul>
           </div>
         </div>
@@ -408,33 +698,103 @@
   <!-- Contato -->
   <section id="contato" class="py-5">
     <div class="container">
-      <div class="custom-card p-5 text-center">
+      <div class="glass-card p-5 text-center">
+        <span class="section-eyebrow">Contato</span>
         <h2 class="fw-bold mb-3">Vamos conversar?</h2>
-        <p class="text-muted-custom mb-4 mx-auto" style="max-width: 600px;">
-          Estou aberto a oportunidades em Gestão de Projetos, Portfólio, Análise de Dados e Estágio em Desenvolvimento de Sistemas.
+        <p class="text-muted-custom mb-4 mx-auto" style="max-width: 580px;">
+          Disponível para entrevistas em Gestão de Projetos, Portfólio, Análise de Dados e Estágio em Desenvolvimento de Sistemas.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="mailto:pepe.leaofernandes@gmail.com" class="btn btn-accent px-4">
+          <a href="mailto:pepe.leaofernandes@gmail.com" class="btn btn-gradient">
             <i class="bi bi-envelope-fill me-2"></i>pepe.leaofernandes@gmail.com
           </a>
-          <a href="https://wa.me/5511947776310" target="_blank" class="btn btn-success px-4">
-            <i class="bi bi-whatsapp me-2"></i>(11) 94777-6310
+          <a href="https://wa.me/5511947776310" target="_blank" class="btn btn-glass">
+            <i class="bi bi-whatsapp me-2 text-success"></i>(11) 94777-6310
           </a>
-          <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-outline-light px-4">
-            <i class="bi bi-linkedin me-2"></i>LinkedIn
+          <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-glass">
+            <i class="bi bi-linkedin me-2 text-info"></i>LinkedIn
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="text-center text-muted-custom small">
     <div class="container">
       <p class="mb-0">© 2026 Pedro Paulo Leão Fernandes • Campinas, SP</p>
     </div>
   </footer>
 
+  <!-- Modal PositivoSEG -->
+  <div class="modal fade" id="modalPositivo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">PositivoSEG / Securicenter — Trade Marketing B2B</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-muted-custom">
+          <ul class="d-grid gap-2 mb-0">
+            <li><strong class="text-light">Trade Marketing &amp; PDV:</strong> renovação de fachada da <em>Revenda New Timer</em>, desenvolvimento do showroom <em>Alpha Secure</em> e estruturação de equipe de promotores consultivos.</li>
+            <li><strong class="text-light">Exposec:</strong> produção completa do estande, seleção de fornecedores, caravanas de parceiros, sorteios, assessoria de imprensa e cobertura audiovisual.</li>
+            <li><strong class="text-light">Campanha Fasgold:</strong> estratégia dupla ("Comprou, Ganhou!" + "Vendeu, Ganhou!") que superou a meta de R$ 9.500,00 e alcançou <strong class="text-info">R$ 15.925,43</strong>.</li>
+            <li><strong class="text-light">Conteúdo &amp; Treinamentos:</strong> criação do quadro "Sabia disso?", produção de vídeos cases oficiais e agenda de treinamentos técnicos com fabricantes parceiros (Seventh, Control iD, PositivoSEG).</li>
+            <li><strong class="text-light">Eventos de Relacionamento:</strong> Arraiá Securicenter, Dia da Cerveja e ações multimarcas ("Rodou, Ganhou!", "Comprou, Ganhou!").</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kanguru Mostarda -->
+  <div class="modal fade" id="modalKanguru" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Kanguru Mostarda — Marketing Digital Full-Funnel</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-muted-custom">
+          <ul class="d-grid gap-2 mb-0">
+            <li><strong class="text-light">Site &amp; Conversão:</strong> criação de banners para carrossel da home e peças de prova de confiança (parcelamento em 12x, frete grátis a partir de R$ 100 e compra segura).</li>
+            <li><strong class="text-light">Campanha de Branding ("Proteção em Dobro"):</strong> ação de cuidado com o cliente enviando sachê de álcool em gel de cortesia em cada compra.</li>
+            <li><strong class="text-light">Social Media, Stories &amp; Idea Pins:</strong> peças promocionais e de produto para Instagram, Facebook e Pinterest, incluindo campanha de primeira compra (cupom <code>KANGU10</code>).</li>
+            <li><strong class="text-light">Rede Display do Google:</strong> desenvolvimento de modelos de anúncios focados em reconhecimento de marca e conversão.</li>
+            <li><strong class="text-light">Campanhas de Vídeo:</strong> direção criativa de vídeos para YouTube, Instagram, Facebook, Pinterest e TikTok (Cama Pet Tubarão, Slide, Promoção Sextou).</li>
+            <li><strong class="text-light">Diversidade &amp; Inclusão:</strong> campanhas institucionais valorizando autenticidade e representatividade (<em>"Super capaz"</em>, <em>"Diferente como a gente"</em> e <em>"Somos Muitos, Somos Um!"</em>).</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Filtro interativo dos cases
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
