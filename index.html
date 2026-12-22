@@ -3,779 +3,479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedro Paulo | Trade Marketing, Retail Media, Dados & Tech</title>
-  <!-- Favicon personalizado PP -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800' fill='%2338bdf8'%3EPP%3C/text%3E%3C/svg%3E">
+  <title>Pedro Paulo | Portfólio</title>
+  <!-- Favicon PP Lime -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0e17'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23c8ff00'%3EPP%3C/text%3E%3C/svg%3E">
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts (Estilo Brush + Moderna) -->
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-body: #ffffff;
-      --bg-soft: #f8fafc;
-      --bg-card: #ffffff;
-      --border-color: #e5e7eb;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-secondary: #334155;
-      --primary: #2563eb;
-      --primary-soft: #e0edff;
-      --badge-bg: #f1f5f9;
-      --badge-border: #e2e8f0;
+      --bg: #0c0d14;
+      --card: #161822;
+      --card-2: #1c1f2e;
+      --lime: #c8ff00;
+      --purple: #7c3aed;
+      --blue: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
     }
 
-    [data-theme="dark"] {
-      --bg-body: #0b1120;
-      --bg-soft: #111827;
-      --bg-card: #161f33;
-      --border-color: #243047;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-secondary: #cbd5e1;
-      --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --badge-bg: #1e293b;
-      --badge-border: #334155;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-body);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       scroll-behavior: smooth;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
 
-    /* Navbar com Glass/Blur */
+    .font-brush {
+      font-family: 'Permanent Marker', cursive;
+      letter-spacing: 0.02em;
+    }
+
+    /* Navbar */
     .navbar {
-      background-color: rgba(15, 23, 42, 0.9);
+      background: rgba(12, 13, 20, 0.85);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 0.85rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
 
     .navbar-brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #ffffff !important;
-      letter-spacing: -0.02em;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.35rem;
+      color: var(--text) !important;
+      letter-spacing: 0.03em;
     }
 
     .nav-link {
       color: #cbd5e1 !important;
+      font-weight: 600;
       font-size: 0.9rem;
-      font-weight: 500;
       transition: color 0.2s;
     }
 
-    .nav-link:hover,
-    .nav-link.active {
-      color: #38bdf8 !important;
+    .nav-link:hover, .nav-link.active {
+      color: var(--lime) !important;
     }
 
-    #themeToggle {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    /* Hero com blobs roxo/azul estilo referência */
+    .hero {
+      position: relative;
+      padding: 130px 0 80px;
+      overflow: hidden;
+    }
+
+    .blob-purple {
+      position: absolute;
+      top: -120px; left: -120px;
+      width: 420px; height: 420px;
+      background: var(--purple);
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      opacity: 0.35;
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blob-blue {
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: var(--blue);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      opacity: 0.22;
+      filter: blur(50px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      line-height: 1.0;
+      color: #fff;
+      text-shadow: 4px 4px 0px var(--purple);
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .underline-lime {
+      display: inline-block;
+      position: relative;
+    }
+
+    .underline-lime::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -8px;
+      width: 100%; height: 8px;
+      background: var(--lime);
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+    }
+
+    .speech-bubble {
+      display: inline-block;
+      background: #60a5fa;
+      color: #0c0d14;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      transform: rotate(-6deg);
+      box-shadow: 4px 4px 0px #0c0d14;
+      border: 2px solid #0c0d14;
+      position: relative;
+    }
+
+    /* Botões estilo referência */
+    .btn-lime {
+      background: var(--lime);
+      color: #0c0d14 !important;
+      font-weight: 800;
+      border: 2px solid #0c0d14;
+      border-radius: 999px;
+      padding: 0.78rem 1.7rem;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-lime:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0,0,0,0.55);
+    }
+
+    .btn-outline-pill {
+      background: transparent;
+      color: #fff !important;
+      font-weight: 700;
+      border: 2px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 0.78rem 1.65rem;
       transition: all 0.2s;
     }
 
-    #themeToggle:hover {
-      background: rgba(255, 255, 255, 0.18);
+    .btn-outline-pill:hover {
+      border-color: var(--lime);
+      color: var(--lime) !important;
     }
 
-    /* Hero Carousel */
-    .carousel-item {
-      height: 460px;
-      background-color: #0f172a;
+    /* Foto estilo sticker */
+    .sticker-wrap {
       position: relative;
-    }
-
-    .carousel-item img {
-      object-fit: cover;
-      height: 100%;
-      width: 100%;
-      opacity: 0.36;
-    }
-
-    .carousel-caption { bottom: 20%; }
-
-    .hero-badge {
-      background-color: #0ea5e9;
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.35rem 0.9rem;
-      border-radius: 6px;
       display: inline-block;
-      margin-bottom: 1rem;
-      letter-spacing: 0.02em;
     }
 
-    /* Faixa de Números / Impacto */
-    .impact-strip {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-      position: relative;
-      z-index: 2;
-    }
-
-    .impact-number {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.15;
-    }
-
-    .impact-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Profile */
-    .profile-avatar {
-      display: inline-block;
-      width: 195px;
-      height: 195px;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
+    .sticker-photo {
+      width: 280px;
+      height: 280px;
       object-fit: cover;
       object-position: center top;
-      border: 4px solid var(--primary);
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
-      background-color: #e2e8f0;
+      border-radius: 36% 64% 58% 42% / 42% 38% 62% 58%;
+      border: 6px solid var(--lime);
+      box-shadow: 12px 12px 0px var(--purple);
+      background: #1e293b;
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
     }
 
-    .location-pill {
-      background-color: var(--primary);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.38rem 1rem;
-      border-radius: 6px;
-      display: inline-block;
+    .sticker-photo:hover {
+      transform: rotate(0deg) scale(1.03);
     }
 
-    .bg-soft { background-color: var(--bg-soft); }
-
-    .text-theme-muted { color: var(--text-muted) !important; }
-    .text-theme-secondary { color: var(--text-secondary) !important; }
-    .text-theme-primary { color: var(--primary) !important; }
-
-    .section-eyebrow {
-      color: var(--primary);
-      background-color: var(--primary-soft);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.32rem 0.85rem;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .info-card,
-    .clean-card,
-    .contact-box,
-    .project-card-ui {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-    }
-
-    .info-card {
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-      height: 100%;
-    }
-
-    .clean-card {
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-      height: 100%;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .clean-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
-      border-color: var(--primary);
-    }
-
-    /* Timeline CV */
-    .timeline-cv {
-      border-left: 2px solid rgba(37, 99, 235, 0.28);
-      padding-left: 1.75rem;
-      margin-left: 0.5rem;
-    }
-
-    .timeline-cv-item {
-      position: relative;
-      margin-bottom: 1.4rem;
-    }
-
-    .timeline-cv-item::before {
-      content: '';
+    .doodle-star {
       position: absolute;
-      left: -2.18rem;
-      top: 1.35rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: var(--primary);
-      border: 2px solid var(--bg-soft);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+      color: #facc15;
+      font-size: 1.8rem;
+      animation: wiggle 2.5s ease-in-out infinite;
     }
 
-    .exp-toggle {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: pointer;
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.12); }
     }
 
-    .exp-toggle i {
-      transition: transform 0.25s ease;
+    /* Blocos estilo referência */
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 2rem;
     }
 
-    .exp-toggle[aria-expanded="true"] i {
-      transform: rotate(180deg);
-    }
-
-    /* Project Cards */
-    .project-card-ui {
-      border-radius: 12px;
+    .project-tile {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       height: 100%;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .project-card-ui:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
-      border-color: var(--primary);
+    .project-tile:hover {
+      transform: translateY(-5px) rotate(-0.5deg);
+      border-color: var(--lime);
     }
 
-    .project-card-img {
+    .project-tile img {
       width: 100%;
-      height: 185px;
+      height: 165px;
       object-fit: cover;
-      background-color: #1e293b;
     }
 
-    .tag-soft {
+    /* Skill Icons quadradinhos estilo referência */
+    .skill-tile {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--lime);
+    }
+
+    .skill-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      margin: 0 auto 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    /* About banner verde-lima */
+    .about-lime-box {
+      background: var(--lime);
+      color: #0c0d14;
+      border-radius: 20px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Experiência recolhível */
+    .exp-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .exp-card:hover {
+      border-color: var(--lime);
+    }
+
+    .exp-btn {
+      background: transparent;
+      border: none;
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .exp-btn i { transition: transform 0.25s ease; }
+    .exp-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+
+    .tag-lime {
+      background: rgba(200, 255, 0, 0.14);
+      color: var(--lime);
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
       display: inline-block;
     }
 
-    .skill-badge {
-      background-color: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      display: inline-block;
+    /* Modal dark */
+    .modal-content {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 22px;
     }
-
-    /* Contact Card */
-    .contact-box {
-      border-radius: 14px;
-      padding: 2.5rem 2rem;
-      max-width: 460px;
-      margin: 0 auto;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .contact-btn {
-      padding: 0.7rem 1rem;
-      font-weight: 600;
-      border-radius: 8px;
-    }
-
-    /* Modal Dark Mode */
-    [data-theme="dark"] .modal-content {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-    }
-
-    [data-theme="dark"] .modal-header {
-      border-bottom-color: var(--border-color);
-    }
-
-    [data-theme="dark"] .btn-close {
-      filter: invert(1) grayscale(100%) brightness(200%);
-    }
-
-    /* Animação Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .modal-header { border-bottom-color: var(--border); }
+    .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
 
     footer {
-      background-color: #0f172a;
-      color: #94a3b8;
-      padding: 1.85rem 0;
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
       font-size: 0.85rem;
+      color: var(--muted);
     }
   </style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+<body>
 
   <!-- Navbar -->
-  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#">Pedro Paulo</a>
-      <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
-        <button id="themeToggle" type="button" title="Alternar tema" aria-label="Alternar modo escuro">
-          <i class="bi bi-moon-stars" id="themeIcon"></i>
-        </button>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>
+      <a class="navbar-brand" href="#">Pedro Paulo<span style="color: var(--lime);">.</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
       <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav ms-auto gap-lg-3">
-          <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#formacao">Formação</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projetos">Cases</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
           <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cases">Portfólios</a></li>
-          <li class="nav-item"><a class="nav-link" href="#tech">Tech</a></li>
           <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Carousel: Trade Marketing | Análise de Dados | Criatividade -->
-  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-top: 56px;">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-    </div>
-    <div class="carousel-inner">
-      <!-- Slide 1: Trade Marketing -->
-      <div class="carousel-item active">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" alt="Trade Marketing e Varejo">
-        <div class="carousel-caption">
-          <span class="hero-badge">Trade Marketing &amp; Canais</span>
-          <h1 class="display-5 fw-bold mb-3">Da Estratégia ao Ponto de Venda</h1>
-          <p class="lead mb-4">Sell-In, Sell-Out, gestão de verbas e execução consistente junto a distribuidores, revendas e varejo.</p>
-          <a href="#experiencia" class="btn btn-light fw-semibold px-4 py-2">Ver Experiência</a>
-        </div>
-      </div>
-      <!-- Slide 2: Análise de Dados -->
-      <div class="carousel-item">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80" alt="Análise de Dados e Dashboards">
-        <div class="carousel-caption">
-          <span class="hero-badge">Dados &amp; Performance</span>
-          <h1 class="display-5 fw-bold mb-3">Decisões Guiadas por Inteligência de Dados</h1>
-          <p class="lead mb-4">Análise de KPIs, ROAS, LTV, conversão e dashboards estratégicos para maximizar o retorno de cada ação.</p>
-          <a href="#cases" class="btn btn-primary fw-semibold px-4 py-2">Ver Portfólios</a>
-        </div>
-      </div>
-      <!-- Slide 3: Criatividade -->
-      <div class="carousel-item">
-        <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1600&q=80" alt="Criatividade e Estratégia de Marca">
-        <div class="carousel-caption">
-          <span class="hero-badge">Criatividade &amp; Branding</span>
-          <h1 class="display-5 fw-bold mb-3">Criatividade que Gera Conversão</h1>
-          <p class="lead mb-4">Campanhas full-funnel, branded content, ativos comerciais e narrativa visual alinhada ao negócio.</p>
-          <a href="#cases" class="btn btn-light fw-semibold px-4 py-2">Explorar Cases</a>
-        </div>
-      </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
-  </div>
-
-  <!-- Faixa de Números / Impacto -->
-  <section class="impact-strip py-4">
-    <div class="container">
-      <div class="row g-3 text-center">
-        <div class="col-6 col-md-3">
-          <div class="impact-number">+4 anos</div>
-          <div class="impact-label">Marketing Digital, Trade B2B &amp; Retail Media</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="impact-number">End-to-End</div>
-          <div class="impact-label">Do Sell-In/Sell-Out ao Dashboard de KPIs</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="impact-number">+300 mil</div>
-          <div class="impact-label">Seguidores geridos (Novabrasil FM)</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="impact-number">Mackenzie + ETEC</div>
-          <div class="impact-label">Negócios, Dados &amp; Desenv. de Sistemas</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Perfil / Resumo Profissional -->
-  <section id="perfil" class="py-5">
-    <div class="container py-3 reveal">
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="blob-purple"></div>
+    <div class="blob-blue"></div>
+    <div class="container position-relative" style="z-index: 2;">
       <div class="row align-items-center g-5">
-        <div class="col-lg-4 text-center">
-          <img src="image1738651617784.jpg" alt="Pedro Paulo Leão Fernandes" class="profile-avatar mb-3">
-          <h4 class="fw-bold mb-1">Pedro Paulo Leão Fernandes</h4>
-          <p class="text-theme-muted small mb-2">Trade Marketing • Retail Media • Dados &amp; Tech</p>
-          <span class="location-pill">São Paulo / Campinas - SP</span>
-        </div>
-
-        <div class="col-lg-8">
-          <span class="text-uppercase text-theme-muted small fw-bold d-block mb-1">Resumo Profissional</span>
-          <h2 class="fw-bold text-theme-primary mb-3">Perfil Profissional</h2>
-          <p class="text-theme-secondary mb-4">
-            Profissional com sólida experiência em gestão <em>end-to-end</em> de projetos complexos, estruturação de portfólios, análise de dados e construção de dashboards estratégicos (KPIs/Power BI). Histórico focado em liderança de implantação de ecossistemas digitais, alinhamento com múltiplos stakeholders operacionais/comerciais e otimização de processos baseada em inteligência de dados.
+        <div class="col-lg-7">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <span class="font-brush fs-4" style="color: #e2e8f0;">Oi, eu sou o</span>
+            <span class="speech-bubble d-none d-sm-inline-block">VAMOS CRIAR ALGO INCRÍVEL!</span>
+          </div>
+          <h1 class="hero-name font-brush">
+            <span class="underline-lime">PEDRO PAULO</span>
+          </h1>
+          <p class="mt-4 mb-4 fs-6" style="color: #cbd5e1; max-width: 520px;">
+            Trade Marketing • Retail Media • Análise de Dados • Tech
           </p>
-
-          <div class="row g-3 mb-4">
-            <div class="col-sm-6">
-              <div class="info-card">
-                <div class="fw-bold small mb-1"><i class="bi bi-geo-alt-fill text-theme-primary me-1"></i> Localização</div>
-                <div class="text-theme-muted small">São Paulo e Campinas / SP</div>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="info-card">
-                <div class="fw-bold small mb-1"><i class="bi bi-bullseye text-theme-primary me-1"></i> Foco</div>
-                <div class="text-theme-muted small">Gestão de Projetos, Portfólio, Trade &amp; Dados</div>
-              </div>
-            </div>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-lime">
+              <i class="bi bi-play-fill me-1"></i>Ver Vídeo Case
+            </a>
+            <a href="#projetos" class="btn btn-outline-pill">
+              Ver Projetos <i class="bi bi-arrow-up-right ms-1"></i>
+            </a>
           </div>
+        </div>
 
-          <h6 class="fw-bold mb-2">Principais Competências</h6>
-          <div class="d-flex flex-wrap gap-2">
-            <span class="skill-badge">Gestão de Projetos</span>
-            <span class="skill-badge">Coordenação de Portfólio</span>
-            <span class="skill-badge">Trade Marketing B2B</span>
-            <span class="skill-badge">Retail Media</span>
-            <span class="skill-badge">Análise de Dados &amp; KPIs</span>
-            <span class="skill-badge">Dashboards / Power BI</span>
-            <span class="skill-badge">Cronogramas &amp; Riscos</span>
-            <span class="skill-badge">Interface com Stakeholders</span>
-            <span class="skill-badge">SEO / SEM</span>
-            <span class="skill-badge">Automação &amp; IA</span>
+        <div class="col-lg-5 text-center">
+          <div class="sticker-wrap">
+            <i class="bi bi-stars doodle-star" style="top: -12px; right: 10px;"></i>
+            <i class="bi bi-lightning-charge-fill doodle-star" style="bottom: 12px; left: -12px; color: var(--lime);"></i>
+            <img src="image1738651617784.jpg" alt="Pedro Paulo" class="sticker-photo">
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Formação & Certificações (Logo após o Resumo Profissional) -->
-  <section id="formacao" class="py-5 bg-soft">
-    <div class="container py-3 reveal">
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <span class="section-eyebrow">Educação</span>
-          <h3 class="fw-bold text-theme-primary mb-4">Formação Acadêmica</h3>
-          <div class="d-grid gap-3">
-            <div class="clean-card">
-              <h6 class="fw-bold mb-1">Desenvolvimento de Sistemas</h6>
-              <div class="text-theme-primary small fw-semibold">ETEC — Conselheiro Antônio Prado</div>
-              <div class="text-theme-muted small">Cursando • Previsão: 11/2027</div>
-            </div>
-            <div class="clean-card">
-              <h6 class="fw-bold mb-1">MBA em Digital Business</h6>
-              <div class="text-theme-primary small fw-semibold">Universidade de São Paulo (USP)</div>
-              <div class="text-theme-muted small">Interrompido em 06/2026 • Carga horária concluída: 1/3</div>
-            </div>
-            <div class="clean-card">
-              <h6 class="fw-bold mb-1">Bacharelado em Publicidade e Propaganda</h6>
-              <div class="text-theme-primary small fw-semibold">Universidade Presbiteriana Mackenzie</div>
-              <div class="text-theme-muted small">Concluído: 11/2021</div>
-            </div>
+  <!-- Bloco Destaque (estilo Showreel) -->
+  <section class="py-3">
+    <div class="container">
+      <div class="panel-box">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <h2 class="font-brush mb-2" style="color: #fff;">
+              <i class="bi bi-star-fill me-2" style="color: var(--purple);"></i>PORTFÓLIO EM AÇÃO
+            </h2>
+            <p class="small mb-3" style="color: var(--muted);">
+              Um resumo rápido da minha execução real em Trade Marketing B2B, eventos como a Exposec e campanhas de alta performance.
+            </p>
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="text-decoration-none fw-bold small" style="color: var(--lime);">
+              Assistir agora <i class="bi bi-play-circle ms-1"></i>
+            </a>
           </div>
-        </div>
-
-        <div class="col-lg-6">
-          <span class="section-eyebrow">Qualificações</span>
-          <h3 class="fw-bold text-theme-primary mb-4">Certificações</h3>
-          <div class="clean-card">
-            <ul class="list-unstyled d-grid gap-3 mb-0">
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-patch-check-fill text-theme-primary fs-5"></i>
-                <div><div class="fw-bold small">Marketing Analítico</div><div class="text-theme-muted small">Insper</div></div>
-              </li>
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-patch-check-fill text-theme-primary fs-5"></i>
-                <div><div class="fw-bold small">Marketing Digital</div><div class="text-theme-muted small">Universidade de São Paulo (USP)</div></div>
-              </li>
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-patch-check-fill text-theme-primary fs-5"></i>
-                <div><div class="fw-bold small">Certificação em Google Analytics</div><div class="text-theme-muted small">Google</div></div>
-              </li>
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-patch-check-fill text-theme-primary fs-5"></i>
-                <div><div class="fw-bold small">Certificação em Métricas do Google Ads</div><div class="text-theme-muted small">Google</div></div>
-              </li>
-              <li class="d-flex align-items-center gap-3">
-                <i class="bi bi-patch-check-fill text-theme-primary fs-5"></i>
-                <div><div class="fw-bold small">CRM — Gestão do Relacionamento com o Cliente</div><div class="text-theme-muted small">Udemy</div></div>
-              </li>
-            </ul>
+          <div class="col-lg-7">
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="d-block position-relative rounded-4 overflow-hidden border border-secondary">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80" alt="Vídeo Case" style="width:100%; height:220px; object-fit:cover; opacity:0.65;">
+              <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center" style="width:66px; height:66px; border-radius:50%; background: var(--lime); color:#0c0d14; font-size:2rem; box-shadow: 0 0 25px rgba(200,255,0,0.45);">
+                <i class="bi bi-play-fill"></i>
+              </div>
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experiência Profissional (Recolhível com resumo da função) -->
-  <section id="experiencia" class="py-5">
-    <div class="container py-3 reveal">
-      <div class="text-center mb-5">
-        <span class="section-eyebrow">Trajetória</span>
-        <h2 class="fw-bold text-theme-primary">Experiência Profissional</h2>
-        <p class="text-theme-muted small mb-0">Clique em cada cargo para expandir as atribuições detalhadas.</p>
-      </div>
-
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="timeline-cv">
-
-            <!-- Experiência 1 -->
-            <div class="timeline-cv-item">
-              <div class="clean-card">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                  <h5 class="fw-bold mb-0">Especialista em Estratégia de Mercado e Canais (Freelancer)</h5>
-                  <span class="badge bg-dark">05/2026 – Atual</span>
-                </div>
-                <div class="text-theme-primary small fw-semibold mb-2">Confidencial</div>
-                <p class="text-theme-secondary small mb-2">
-                  Estruturação estratégica de uma nova plataforma de mídia e ecossistema digital, do Go-To-Market à monetização.
-                </p>
-                <button class="exp-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#exp1" aria-expanded="false">
-                  Ver atribuições <i class="bi bi-chevron-down"></i>
-                </button>
-                <div class="collapse mt-3" id="exp1">
-                  <ul class="text-theme-secondary small mb-0 d-grid gap-1 pt-2 border-top">
-                    <li>Liderança end-to-end do planejamento e implantação de nova Plataforma de Mídia e ecossistema digital, Go-To-Market e monetização.</li>
-                    <li>Criação de ativos comerciais (mídia kits, formatos patrocinados) e modelo de conteúdo escalável baseado em inteligência de mercado.</li>
-                    <li>Estruturação de dashboards analíticos e KPIs para monitoramento contínuo de performance e otimização de verbas.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Experiência 2 -->
-            <div class="timeline-cv-item">
-              <div class="clean-card">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                  <h5 class="fw-bold mb-0">Analista Sênior de Retail Media e Performance</h5>
-                  <span class="badge bg-primary">07/2025 – 01/2026</span>
-                </div>
-                <div class="text-theme-primary small fw-semibold mb-2">Grupo GPA</div>
-                <p class="text-theme-secondary small mb-2">
-                  Liderança do hub de Retail Media no Mercado Livre com foco em inteligência de dados e eficiência da verba de Trade.
-                </p>
-                <button class="exp-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#exp2" aria-expanded="false">
-                  Ver atribuições <i class="bi bi-chevron-down"></i>
-                </button>
-                <div class="collapse mt-3" id="exp2">
-                  <ul class="text-theme-secondary small mb-0 d-grid gap-1 pt-2 border-top">
-                    <li>Gestão end-to-end do hub de Retail Media no marketplace do Mercado Livre, focado em otimização da verba de Trade.</li>
-                    <li>Tratamento e análise de grandes volumes de dados (vendas, <em>first-party data</em> e comportamento do shopper).</li>
-                    <li>Dashboards de performance (ROAS, LTV e conversão) e análise preditiva para otimização do funil comercial.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Experiência 3 -->
-            <div class="timeline-cv-item">
-              <div class="clean-card">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                  <h5 class="fw-bold mb-0">Analista Sênior de Trade Marketing B2B e Canais</h5>
-                  <span class="badge bg-primary">01/2024 – 05/2025</span>
-                </div>
-                <div class="text-theme-primary small fw-semibold mb-2">Positivo Tecnologia (Securicenter)</div>
-                <p class="text-theme-secondary small mb-2">
-                  Gestão completa de Trade Marketing B2B, conectando indústria, distribuidores e revendas com foco em Sell-In e Sell-Out.
-                </p>
-                <button class="exp-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#exp3" aria-expanded="false">
-                  Ver atribuições <i class="bi bi-chevron-down"></i>
-                </button>
-                <div class="collapse mt-3" id="exp3">
-                  <ul class="text-theme-secondary small mb-0 d-grid gap-1 pt-2 border-top">
-                    <li>Gestão do ciclo completo de Trade Marketing B2B (Sell-In e Sell-Out), controle rigoroso de budget e alocação estratégica de verbas.</li>
-                    <li>Planejamento logístico e execução do calendário de ativações in-channel: eventos de relacionamento, workshops e treinamentos de CRM.</li>
-                    <li>Interface entre fabricante, distribuidores e revendas, materiais no PDV e redução de ruptura de estoque no portfólio B2B.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Experiência 4 -->
-            <div class="timeline-cv-item">
-              <div class="clean-card">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                  <h5 class="fw-bold mb-0">Analista de Marketing Digital Pleno</h5>
-                  <span class="badge bg-secondary">09/2021 – 10/2023</span>
-                </div>
-                <div class="text-theme-primary small fw-semibold mb-2">Kanguru Mostarda</div>
-                <p class="text-theme-secondary small mb-2">
-                  Condução de estratégias Full-Funnel, SEO/SEM e campanhas digitais orientadas a ROI e performance de portfólio.
-                </p>
-                <button class="exp-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#exp4" aria-expanded="false">
-                  Ver atribuições <i class="bi bi-chevron-down"></i>
-                </button>
-                <div class="collapse mt-3" id="exp4">
-                  <ul class="text-theme-secondary small mb-0 d-grid gap-1 pt-2 border-top">
-                    <li>Gestão de estratégia Full-Funnel de Marketing Digital, planejamento de campanhas, portfólio de produtos e SEO/SEM.</li>
-                    <li>Monitoramento de KPIs e criação de dashboards estratégicos para direcionamento de ações e ganho de eficiência do ROI.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Experiência 5 -->
-            <div class="timeline-cv-item">
-              <div class="clean-card">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                  <h5 class="fw-bold mb-0">Estagiário de Projetos Especiais</h5>
-                  <span class="badge bg-secondary">01/2021 – 01/2022</span>
-                </div>
-                <div class="text-theme-primary small fw-semibold mb-2">Rádio Novabrasil FM</div>
-                <p class="text-theme-secondary small mb-2">
-                  Apoio em projetos de branded content, eventos presenciais e gestão de redes sociais de grande alcance (+300 mil seguidores).
-                </p>
-                <button class="exp-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#exp5" aria-expanded="false">
-                  Ver atribuições <i class="bi bi-chevron-down"></i>
-                </button>
-                <div class="collapse mt-3" id="exp5">
-                  <ul class="text-theme-secondary small mb-0 d-grid gap-1 pt-2 border-top">
-                    <li>Gestão de cronogramas, triagem e interface com fornecedores para projetos de branded content e ações no ar.</li>
-                    <li>Reports de performance para pós-venda, atualização de mídia kits, canais digitais e logística de eventos presenciais.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfólios Completos (Trio GPA + Positivo + Kanguru) -->
-  <section id="cases" class="py-5 bg-soft">
-    <div class="container py-3 reveal">
-      <div class="text-center mb-5">
-        <span class="section-eyebrow">Apresentações &amp; Cases</span>
-        <h2 class="fw-bold text-theme-primary">Portfólios Completos</h2>
-        <p class="text-theme-muted">Acesse as apresentações no Canva ou veja os detalhes estratégicos de cada operação.</p>
+  <!-- Featured Projects -->
+  <section id="projetos" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+        <h2 class="font-brush mb-0">PROJETOS EM DESTAQUE</h2>
+        <a href="#experiencia" class="small fw-bold text-decoration-none" style="color: var(--lime);">
+          Ver toda a trajetória <i class="bi bi-arrow-right ms-1"></i>
+        </a>
       </div>
 
       <div class="row g-4">
-        <!-- Grupo GPA -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Grupo GPA Retail Media" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-success bg-opacity-15 text-success">Retail Media</span>
-                <span class="tag-soft bg-body-tertiary text-theme-secondary border">2025–2026</span>
-              </div>
-              <h5 class="fw-bold mb-2">Grupo GPA — Hub Mercado Livre</h5>
-              <p class="text-theme-muted small mb-4">
-                Gestão end-to-end da verba de Trade no marketplace do Mercado Livre com análise de <em>first-party data</em> e dashboards de ROAS, LTV e conversão.
-              </p>
-              <div class="mt-auto d-grid">
-                <button class="btn btn-outline-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalGPA">
-                  <i class="bi bi-bar-chart-line me-2"></i>Ver Detalhes do Case
-                </button>
-              </div>
+        <!-- GPA -->
+        <div class="col-md-6 col-lg-3">
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Grupo GPA">
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="fw-bold small mb-1">GRUPO GPA</div>
+              <div class="small mb-3" style="color: var(--muted);">Retail Media &amp; Dados</div>
+              <button class="btn btn-sm btn-outline-pill w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalGPA">
+                Detalhes <i class="bi bi-arrow-up-right ms-1"></i>
+              </button>
             </div>
           </div>
         </div>
 
         <!-- PositivoSEG -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="PositivoSEG" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-primary bg-opacity-10 text-primary">Trade Marketing B2B</span>
-                <span class="tag-soft bg-body-tertiary text-theme-secondary border">2024–2025</span>
-              </div>
-              <h5 class="fw-bold mb-2">PositivoSEG / Securicenter</h5>
-              <p class="text-theme-muted small mb-4">
-                Apresentação completa com fotos reais de execução no PDV (New Timer, Alpha Secure), produção da feira <strong>Exposec</strong>, treinamentos técnicos e eventos.
-              </p>
-              <div class="mt-auto d-grid gap-2">
-                <a href="https://canva.link/z1aslymf0vnesc1" target="_blank" class="btn btn-primary fw-semibold">
-                  <i class="bi bi-box-arrow-up-right me-2"></i>Ver Portfólio (Canva)
-                </a>
-                <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
-                  <i class="bi bi-play-circle me-1"></i>Vídeo Case
-                </a>
-              </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" alt="PositivoSEG">
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="fw-bold small mb-1">POSITIVOSEG</div>
+              <div class="small mb-3" style="color: var(--muted);">Trade B2B &amp; Exposec</div>
+              <a href="https://canva.link/z1aslymf0vnesc1" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto">
+                Canva <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Kanguru Mostarda -->
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card-ui">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Kanguru Mostarda" class="project-card-img">
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="mb-2 d-flex gap-2">
-                <span class="tag-soft bg-warning bg-opacity-15 text-warning-emphasis">Full-Funnel</span>
-                <span class="tag-soft bg-body-tertiary text-theme-secondary border">2021–2023</span>
-              </div>
-              <h5 class="fw-bold mb-2">Kanguru Mostarda</h5>
-              <p class="text-theme-muted small mb-4">
-                Apresentação completa com artes, banners de conversão, branding ("Proteção em Dobro"), social media, Idea Pins, Google Display, vídeo e diversidade.
-              </p>
-              <div class="mt-auto d-grid">
-                <a href="https://canva.link/7g9n6w0q1iff1rn" target="_blank" class="btn btn-primary fw-semibold">
-                  <i class="bi bi-box-arrow-up-right me-2"></i>Ver Portfólio (Canva)
-                </a>
-              </div>
+        <!-- Kanguru -->
+        <div class="col-md-6 col-lg-3">
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=600&q=80" alt="Kanguru Mostarda">
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="fw-bold small mb-1">KANGURU MOSTARDA</div>
+              <div class="small mb-3" style="color: var(--muted);">Full-Funnel &amp; Criativo</div>
+              <a href="https://canva.link/7g9n6w0q1iff1rn" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto">
+                Canva <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Python / ETEC -->
+        <div class="col-md-6 col-lg-3">
+          <div class="project-tile">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Projetos Tech">
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="fw-bold small mb-1">TECH &amp; PYTHON</div>
+              <div class="small mb-3" style="color: var(--muted);">ETEC Desenv. de Sistemas</div>
+              <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-sm btn-outline-pill w-100 mt-auto">
+                GitHub <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -783,165 +483,197 @@
     </div>
   </section>
 
-  <!-- Projetos Tech (ETEC DS) -->
-  <section id="tech" class="py-5">
-    <div class="container py-3 reveal">
-      <div class="text-center mb-5">
-        <span class="section-eyebrow">Desenvolvimento de Sistemas • ETEC</span>
-        <h2 class="fw-bold text-theme-primary">Projetos Técnicos</h2>
-        <p class="text-theme-muted">Aplicações práticas, modelagem de dados, gestão ágil e pesquisa acadêmica.</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-info bg-opacity-15 text-info">Python</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">Colorama</span>
-            </div>
-            <h5 class="fw-bold mb-2">Controle de Nível de Água</h5>
-            <p class="text-theme-muted small mb-4">
-              Aplicação em Python para monitoramento volumétrico de reservatório, validação de faixas críticas e alertas visuais no terminal.
-            </p>
-            <div class="mt-auto">
-              <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-outline-secondary btn-sm fw-semibold w-100">
-                <i class="bi bi-github me-1"></i> Ver no GitHub
-              </a>
+  <!-- Skills -->
+  <section id="skills" class="py-4">
+    <div class="container">
+      <div class="panel-box">
+        <h2 class="font-brush mb-4">SKILLS</h2>
+        <div class="row g-3">
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(56,189,248,0.18); color:#38bdf8;"><i class="bi bi-shop"></i></div>
+              <div class="small fw-bold">Trade B2B</div>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-danger bg-opacity-10 text-danger">HTML5 / CSS3</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">Flexbox</span>
-            </div>
-            <h5 class="fw-bold mb-2">Portal de Entretenimento Digital</h5>
-            <p class="text-theme-muted small mb-4">
-              Portal web com seções de filmes/séries, música/podcasts e games/tecnologia utilizando CSS Reset e layout responsivo em Flexbox.
-            </p>
-            <div class="mt-auto">
-              <a href="https://github.com/pedro-leao-dev" target="_blank" class="btn btn-outline-secondary btn-sm fw-semibold w-100">
-                <i class="bi bi-github me-1"></i> Ver no GitHub
-              </a>
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(124,58,237,0.2); color:#a78bfa;"><i class="bi bi-megaphone"></i></div>
+              <div class="small fw-bold">Retail Media</div>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-primary bg-opacity-10 text-primary">Bootstrap 5</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">GitHub Pages</span>
-            </div>
-            <h5 class="fw-bold mb-2">Portfólio Web Responsivo</h5>
-            <p class="text-theme-muted small mb-4">
-              Este próprio site, construído com HTML5, CSS3 customizado, modo escuro, scrollspy, animações leves e publicação contínua no GitHub Pages.
-            </p>
-            <div class="mt-auto">
-              <a href="https://github.com/pedro-leao-dev/portfolio" target="_blank" class="btn btn-outline-secondary btn-sm fw-semibold w-100">
-                <i class="bi bi-github me-1"></i> Ver Repositório
-              </a>
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(200,255,0,0.16); color: var(--lime);"><i class="bi bi-bar-chart-line"></i></div>
+              <div class="small fw-bold">KPIs &amp; BI</div>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-success bg-opacity-15 text-success">Banco de Dados</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">DER</span>
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(251,146,60,0.2); color:#fb923c;"><i class="bi bi-palette"></i></div>
+              <div class="small fw-bold">Criatividade</div>
             </div>
-            <h5 class="fw-bold mb-2">Modelagem DER — Projetos Hidráulicos</h5>
-            <p class="text-theme-muted small mb-0">
-              Diagrama Entidade-Relacionamento estruturando projetos de motores hidráulicos, departamentos e vínculos relacionais com foco em integridade de dados.
-            </p>
           </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-warning bg-opacity-15 text-warning-emphasis">Scrum</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">Produto</span>
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(16,185,129,0.2); color:#34d399;"><i class="bi bi-code-slash"></i></div>
+              <div class="small fw-bold">Python</div>
             </div>
-            <h5 class="fw-bold mb-2">Gestão Ágil — App Organiza+</h5>
-            <p class="text-theme-muted small mb-0">
-              Aplicação do framework Scrum na concepção e organização do aplicativo Organiza+, estruturando backlog, sprints e entregas incrementais.
-            </p>
           </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="clean-card d-flex flex-column">
-            <div class="mb-2">
-              <span class="tag-soft bg-secondary bg-opacity-15 text-theme-secondary">Pesquisa TCC</span>
-              <span class="tag-soft bg-body-tertiary text-theme-secondary border">IA</span>
+          <div class="col-4 col-md-2">
+            <div class="skill-tile">
+              <div class="skill-icon" style="background: rgba(244,63,94,0.2); color:#fb7185;"><i class="bi bi-cpu"></i></div>
+              <div class="small fw-bold">HTML / CSS</div>
             </div>
-            <h5 class="fw-bold mb-2">IA no Atendimento ao Cliente</h5>
-            <p class="text-theme-muted small mb-0">
-              Relatório exploratório sobre tendências tecnológicas e aplicações de inteligência artificial no atendimento, baseado em Google Scholar, SciELO e Capes.
-            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contato Minimalista -->
-  <section id="contato" class="py-5 bg-soft">
-    <div class="container py-3 text-center reveal">
-      <h2 class="fw-bold text-theme-primary mb-2">Contato</h2>
-      <p class="text-theme-muted mb-4">Vamos conversar sobre estratégia, execução de canais e resultados.</p>
-
-      <div class="contact-box">
-        <h5 class="fw-bold mb-2">Fale comigo</h5>
-        <p class="text-theme-muted small mb-4">
-          Disponível para conversas profissionais nos canais abaixo.
-        </p>
-        <div class="d-grid gap-2 mb-3">
-          <a href="mailto:pepe.leaofernandes@gmail.com" class="btn btn-outline-primary contact-btn">
-            <i class="bi bi-envelope me-2"></i>E-mail
-          </a>
-          <a href="https://wa.me/5511947776310" target="_blank" class="btn btn-success contact-btn">
-            <i class="bi bi-whatsapp me-2"></i>WhatsApp
-          </a>
-          <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-primary contact-btn">
-            <i class="bi bi-linkedin me-2"></i>LinkedIn
-          </a>
-          <a href="https://github.com/pedro-leao-dev" target="_blank" class="btn btn-dark contact-btn">
-            <i class="bi bi-github me-2"></i>GitHub
-          </a>
+  <!-- About Me + Formação -->
+  <section id="sobre" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="about-lime-box h-100 d-flex flex-column justify-content-center">
+            <div class="font-brush fs-3 mb-2">FOCO.<br>DISCIPLINA.<br>CONSISTÊNCIA.</div>
+            <p class="small fw-semibold mb-0">
+              Mackenzie • ETEC Desenv. de Sistemas • +4 anos em Trade, Retail Media &amp; Digital.
+            </p>
+          </div>
         </div>
-        <hr class="my-3">
-        <div class="small text-theme-muted">
-          <strong>Localização:</strong> São Paulo / Campinas - SP
+        <div class="col-lg-7">
+          <div class="panel-box h-100 d-flex flex-column justify-content-center">
+            <h2 class="font-brush mb-2">SOBRE MIM</h2>
+            <p class="small mb-3" style="color: #cbd5e1;">
+              Sou Pedro Paulo, profissional com experiência <em>end-to-end</em> em Trade Marketing B2B, Retail Media e análise de dados. Gosto de transformar estratégia e criatividade em dashboards, execução de ponta no PDV e crescimento real de vendas.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-lime">ETEC DS (Cursando)</span>
+              <span class="tag-lime">Mackenzie (2021)</span>
+              <span class="tag-lime">Insper • USP • Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiência Recolhível -->
+  <section id="experiencia" class="py-4">
+    <div class="container">
+      <h2 class="font-brush mb-4">EXPERIÊNCIA</h2>
+
+      <div class="exp-card">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+          <h6 class="fw-bold mb-0">Especialista em Estratégia de Mercado e Canais (Freelancer)</h6>
+          <span class="tag-lime">05/2026 – Atual</span>
+        </div>
+        <p class="small mb-2" style="color: var(--muted);">Confidencial — Implantação de plataforma de mídia, Go-To-Market e dashboards de KPIs.</p>
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e1" aria-expanded="false">
+          Ver atribuições <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="collapse mt-2" id="e1">
+          <ul class="small mb-0 pt-2 border-top border-secondary" style="color:#cbd5e1;">
+            <li>Liderança end-to-end de nova Plataforma de Mídia e ecossistema digital.</li>
+            <li>Criação de ativos comerciais (mídia kits e formatos patrocinados).</li>
+            <li>Estruturação de dashboards analíticos e KPIs de performance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+          <h6 class="fw-bold mb-0">Analista Sênior de Retail Media e Performance</h6>
+          <span class="tag-lime">07/2025 – 01/2026</span>
+        </div>
+        <p class="small mb-2" style="color: var(--muted);">Grupo GPA — Hub de Retail Media no Mercado Livre, <em>first-party data</em> e ROAS/LTV.</p>
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e2" aria-expanded="false">
+          Ver atribuições <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="collapse mt-2" id="e2">
+          <ul class="small mb-0 pt-2 border-top border-secondary" style="color:#cbd5e1;">
+            <li>Gestão end-to-end do hub de Retail Media no Mercado Livre.</li>
+            <li>Análise de vendas, <em>first-party data</em> e comportamento do shopper.</li>
+            <li>Dashboards de ROAS, LTV e conversão do funil comercial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+          <h6 class="fw-bold mb-0">Analista Sênior de Trade Marketing B2B e Canais</h6>
+          <span class="tag-lime">01/2024 – 05/2025</span>
+        </div>
+        <p class="small mb-2" style="color: var(--muted);">Positivo Tecnologia (Securicenter) — Sell-In/Sell-Out, verbas, eventos e PDV.</p>
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e3" aria-expanded="false">
+          Ver atribuições <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="collapse mt-2" id="e3">
+          <ul class="small mb-0 pt-2 border-top border-secondary" style="color:#cbd5e1;">
+            <li>Gestão do ciclo completo de Trade B2B (Sell-In e Sell-Out) e budget.</li>
+            <li>Planejamento de eventos (Exposec), workshops e treinamentos de CRM.</li>
+            <li>Interface entre fabricante, distribuidores e revendas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+          <h6 class="fw-bold mb-0">Analista de Marketing Digital Pleno</h6>
+          <span class="tag-lime">09/2021 – 10/2023</span>
+        </div>
+        <p class="small mb-2" style="color: var(--muted);">Kanguru Mostarda — Full-Funnel, SEO/SEM e dashboards de eficiência de ROI.</p>
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e4" aria-expanded="false">
+          Ver atribuições <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="collapse mt-2" id="e4">
+          <ul class="small mb-0 pt-2 border-top border-secondary" style="color:#cbd5e1;">
+            <li>Estratégia Full-Funnel, planejamento de campanhas e SEO/SEM.</li>
+            <li>Monitoramento de KPIs e criação de dashboards estratégicos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="py-5">
+    <div class="container">
+      <div class="panel-box d-flex flex-wrap justify-content-between align-items-center gap-4">
+        <div>
+          <h2 class="font-brush mb-1">VAMOS CRIAR <span style="color: var(--lime);">ALGO JUNTO?</span></h2>
+          <div class="small" style="color: var(--muted);">
+            <i class="bi bi-geo-alt-fill me-1" style="color: var(--lime);"></i> São Paulo / Campinas - SP
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="mailto:pepe.leaofernandes@gmail.com" class="btn btn-lime"><i class="bi bi-envelope me-1"></i>E-mail</a>
+          <a href="https://wa.me/5511947776310" target="_blank" class="btn btn-outline-pill"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+          <a href="https://linkedin.com/in/pedro-paulo-leao-fernandes" target="_blank" class="btn btn-outline-pill"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+          <a href="https://github.com/pedro-leao-dev" target="_blank" class="btn btn-outline-pill"><i class="bi bi-github me-1"></i>GitHub</a>
         </div>
       </div>
     </div>
   </section>
 
   <footer class="text-center">
-    <div class="container">
-      <div class="fw-semibold text-white mb-1">© 2026 Pedro Paulo — Portfólio Profissional</div>
-      <div>Trade Marketing • Retail Media • Análise de Dados • Desenvolvimento de Sistemas</div>
-    </div>
+    <div class="container">© 2026 Pedro Paulo — Trade Marketing • Retail Media • Dados &amp; Tech</div>
   </footer>
 
-  <!-- Modal Grupo GPA -->
+  <!-- Modal GPA -->
   <div class="modal fade" id="modalGPA" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title fw-bold">Grupo GPA — Hub de Retail Media &amp; Performance</h5>
+          <h5 class="modal-title fw-bold">Grupo GPA — Retail Media</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body text-theme-secondary">
+        <div class="modal-body small" style="color:#cbd5e1;">
           <ul class="d-grid gap-2 mb-0">
-            <li><strong>Gestão End-to-End:</strong> liderança do hub de Retail Media do Grupo GPA no marketplace do Mercado Livre, com foco na otimização da verba de Trade.</li>
-            <li><strong>Análise de Dados:</strong> tratamento e interpretação de grandes volumes de dados de vendas, <em>first-party data</em> e comportamento do shopper.</li>
-            <li><strong>Dashboards &amp; Funil:</strong> desenvolvimento de painéis de performance acompanhando <strong>ROAS, LTV e conversão</strong> para apoiar decisões comerciais.</li>
+            <li>Gestão end-to-end do hub de Retail Media no Mercado Livre.</li>
+            <li>Análise de vendas, <em>first-party data</em> e comportamento do shopper.</li>
+            <li>Dashboards acompanhando <strong>ROAS, LTV e conversão</strong>.</li>
           </ul>
         </div>
       </div>
@@ -949,40 +681,5 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Dark Mode Toggle com memória no navegador
-    const toggleBtn = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const root = document.documentElement;
-
-    if (localStorage.getItem('theme') === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      themeIcon.className = 'bi bi-sun';
-    }
-
-    toggleBtn.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      if (isDark) {
-        root.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-        themeIcon.className = 'bi bi-moon-stars';
-      } else {
-        root.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-        themeIcon.className = 'bi bi-sun';
-      }
-    });
-
-    // Animação suave ao rolar a página
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
 </body>
 </html>
