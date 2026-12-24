@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedro Paulo | Portfólio</title>
+  <title>Pedro Paulo | Portfólio Gamificado</title>
   <!-- Favicon PP Lime -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0e17'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23c8ff00'%3EPP%3C/text%3E%3C/svg%3E">
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Fonts (Estilo Brush + Moderna) -->
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -35,6 +35,10 @@
       overflow-x: hidden;
     }
 
+    body.matrix-flash {
+      background-color: #06140c;
+    }
+
     .font-brush {
       font-family: 'Permanent Marker', cursive;
       letter-spacing: 0.02em;
@@ -42,10 +46,10 @@
 
     /* Navbar */
     .navbar {
-      background: rgba(12, 13, 20, 0.85);
+      background: rgba(12, 13, 20, 0.9);
       backdrop-filter: blur(12px);
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
     .navbar-brand {
@@ -66,7 +70,36 @@
       color: var(--lime) !important;
     }
 
-    /* Hero com blobs roxo/azul */
+    /* HUD de XP na Navbar */
+    .xp-hud {
+      background: var(--card-2);
+      border: 1px solid rgba(200, 255, 0, 0.35);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .xp-bar-wrap {
+      width: 68px;
+      height: 7px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--lime));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hero */
     .hero {
       position: relative;
       padding: 130px 0 80px;
@@ -131,7 +164,6 @@
       transform: rotate(-6deg);
       box-shadow: 4px 4px 0px #0c0d14;
       border: 2px solid #0c0d14;
-      position: relative;
     }
 
     /* Botões */
@@ -196,6 +228,11 @@
       animation: wiggle 2.5s ease-in-out infinite;
     }
 
+    #easterBolt {
+      cursor: pointer;
+      user-select: none;
+    }
+
     @keyframes wiggle {
       0%, 100% { transform: rotate(-8deg) scale(1); }
       50% { transform: rotate(8deg) scale(1.12); }
@@ -231,7 +268,7 @@
       object-fit: cover;
     }
 
-    /* Skill Icons */
+    /* Skill Tree */
     .skill-tile {
       background: var(--card-2);
       border: 2px solid var(--border);
@@ -249,12 +286,33 @@
     .skill-icon {
       width: 48px; height: 48px;
       border-radius: 12px;
-      margin: 0 auto 0.6rem;
+      margin: 0 auto 0.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.35rem;
       font-weight: 800;
+    }
+
+    .skill-lvl {
+      font-size: 0.68rem;
+      color: var(--lime);
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-meter {
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .skill-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--lime));
+      border-radius: 999px;
     }
 
     /* About banner verde-lima */
@@ -306,6 +364,82 @@
       display: inline-block;
     }
 
+    /* Card de Missões Flutuante */
+    .quest-widget {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 265px;
+      background: rgba(22, 24, 34, 0.96);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--lime);
+      border-radius: 18px;
+      padding: 0.9rem 1rem;
+      z-index: 1050;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: all 0.25s ease;
+    }
+
+    .quest-widget.minimized .quest-body {
+      display: none;
+    }
+
+    .quest-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      padding: 0.28rem 0;
+    }
+
+    .quest-item.done {
+      color: var(--lime);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    /* Toast de Conquista */
+    .achievement-toast {
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      background: #161822;
+      border: 2px solid var(--lime);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 1080;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+      transform: translateX(130%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 300px;
+    }
+
+    .achievement-toast.show {
+      transform: translateX(0);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      top: -12px;
+      z-index: 2000;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
     /* Modal dark */
     .modal-content {
       background: var(--card);
@@ -326,13 +460,62 @@
 </head>
 <body>
 
+  <!-- Toast de Conquista -->
+  <div id="achievementToast" class="achievement-toast">
+    <div style="font-size: 1.5rem; color: var(--lime);"><i class="bi bi-trophy-fill"></i></div>
+    <div>
+      <div style="font-size: 0.68rem; text-transform: uppercase; color: var(--lime); font-weight: 800;">Conquista Desbloqueada!</div>
+      <div id="achievementText" style="font-size: 0.82rem; font-weight: 700; color: #fff;">—</div>
+    </div>
+  </div>
+
+  <!-- Widget Flutuante de Missões -->
+  <div id="questWidget" class="quest-widget">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="fw-bold small" style="color: var(--lime);">
+        <i class="bi bi-controller me-1"></i> Missões (<span id="questCount">0</span>/3)
+      </div>
+      <button id="toggleQuest" class="btn btn-sm p-0 text-white" aria-label="Minimizar missões">
+        <i class="bi bi-chevron-down" id="questChevron"></i>
+      </button>
+    </div>
+    <div class="quest-body mt-2">
+      <div class="quest-item" id="qCase">
+        <i class="bi bi-circle"></i> <span>Explorar 1 case (+35 XP)</span>
+      </div>
+      <div class="quest-item" id="qExp">
+        <i class="bi bi-circle"></i> <span>Abrir 1 experiência (+35 XP)</span>
+      </div>
+      <div class="quest-item" id="qContact">
+        <i class="bi bi-circle"></i> <span>Chegar em Contato (+30 XP)</span>
+      </div>
+      <div id="questReward" class="d-none mt-2 pt-2 border-top border-secondary text-center">
+        <div class="small fw-bold mb-1" style="color: var(--lime);">Match Perfeito Desbloqueado!</div>
+        <a href="https://wa.me/5511947776310" target="_blank" class="btn btn-lime btn-sm w-100 py-1">
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
       <a class="navbar-brand" href="#">Pedro Paulo<span style="color: var(--lime);">.</span></a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+        <div class="xp-hud" title="Seu progresso explorando o portfólio">
+          <span style="color: var(--lime);" id="lvlLabel">Lv.1</span>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-fill" id="xpFill"></div>
+          </div>
+          <span class="d-none d-sm-inline" id="xpText">0 XP</span>
+        </div>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
       <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav ms-auto gap-lg-3">
           <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
@@ -364,7 +547,7 @@
             Trade Marketing • Retail Media • Análise de Dados • Tech
           </p>
           <div class="d-flex flex-wrap gap-3">
-            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-lime">
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="btn btn-lime" onclick="completeCaseMission()">
               <i class="bi bi-play-fill me-1"></i>Ver Vídeo Case
             </a>
             <a href="#projetos" class="btn btn-outline-pill">
@@ -376,7 +559,7 @@
         <div class="col-lg-5 text-center">
           <div class="sticker-wrap">
             <i class="bi bi-stars doodle-star" style="top: -12px; right: 10px;"></i>
-            <i class="bi bi-lightning-charge-fill doodle-star" style="bottom: 12px; left: -12px; color: var(--lime);"></i>
+            <i id="easterBolt" title="Clique 3x para um segredo..." class="bi bi-lightning-charge-fill doodle-star" style="bottom: 12px; left: -12px; color: var(--lime);"></i>
             <img src="image1738651617784.jpg" alt="Pedro Paulo" class="sticker-photo">
           </div>
         </div>
@@ -384,7 +567,7 @@
     </div>
   </section>
 
-  <!-- Bloco Destaque (estilo Showreel) -->
+  <!-- Bloco Destaque -->
   <section class="py-3">
     <div class="container">
       <div class="panel-box">
@@ -396,12 +579,12 @@
             <p class="small mb-3" style="color: var(--muted);">
               Um resumo rápido da minha execução real em Trade Marketing B2B, eventos como a Exposec e campanhas de alta performance.
             </p>
-            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="text-decoration-none fw-bold small" style="color: var(--lime);">
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="text-decoration-none fw-bold small" style="color: var(--lime);" onclick="completeCaseMission()">
               Assistir agora <i class="bi bi-play-circle ms-1"></i>
             </a>
           </div>
           <div class="col-lg-7">
-            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" class="d-block position-relative rounded-4 overflow-hidden border border-secondary">
+            <a href="https://www.youtube.com/watch?v=_8njsk-zhFY&t=1s" target="_blank" onclick="completeCaseMission()" class="d-block position-relative rounded-4 overflow-hidden border border-secondary">
               <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80" alt="Vídeo Case" style="width:100%; height:220px; object-fit:cover; opacity:0.65;">
               <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center" style="width:66px; height:66px; border-radius:50%; background: var(--lime); color:#0c0d14; font-size:2rem; box-shadow: 0 0 25px rgba(200,255,0,0.45);">
                 <i class="bi bi-play-fill"></i>
@@ -431,7 +614,7 @@
             <div class="p-3 d-flex flex-column flex-grow-1">
               <div class="fw-bold small mb-1">GRUPO GPA</div>
               <div class="small mb-3" style="color: var(--muted);">Retail Media &amp; Dados</div>
-              <button class="btn btn-sm btn-outline-pill w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalGPA">
+              <button class="btn btn-sm btn-outline-pill w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalGPA" onclick="completeCaseMission()">
                 Detalhes <i class="bi bi-arrow-up-right ms-1"></i>
               </button>
             </div>
@@ -445,7 +628,7 @@
             <div class="p-3 d-flex flex-column flex-grow-1">
               <div class="fw-bold small mb-1">POSITIVOSEG</div>
               <div class="small mb-3" style="color: var(--muted);">Trade B2B &amp; Exposec</div>
-              <a href="https://canva.link/z1aslymf0vnesc1" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto">
+              <a href="https://canva.link/z1aslymf0vnesc1" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto" onclick="completeCaseMission()">
                 Canva <i class="bi bi-arrow-up-right ms-1"></i>
               </a>
             </div>
@@ -459,7 +642,7 @@
             <div class="p-3 d-flex flex-column flex-grow-1">
               <div class="fw-bold small mb-1">KANGURU MOSTARDA</div>
               <div class="small mb-3" style="color: var(--muted);">Full-Funnel &amp; Criativo</div>
-              <a href="https://canva.link/7g9n6w0q1iff1rn" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto">
+              <a href="https://canva.link/7g9n6w0q1iff1rn" target="_blank" class="btn btn-sm btn-lime w-100 mt-auto" onclick="completeCaseMission()">
                 Canva <i class="bi bi-arrow-up-right ms-1"></i>
               </a>
             </div>
@@ -473,7 +656,7 @@
             <div class="p-3 d-flex flex-column flex-grow-1">
               <div class="fw-bold small mb-1">TECH &amp; PYTHON</div>
               <div class="small mb-3" style="color: var(--muted);">ETEC Desenv. de Sistemas</div>
-              <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-sm btn-outline-pill w-100 mt-auto">
+              <a href="https://github.com/pedro-leao-dev/controle-nivel-agua-ds1" target="_blank" class="btn btn-sm btn-outline-pill w-100 mt-auto" onclick="completeCaseMission()">
                 GitHub <i class="bi bi-arrow-up-right ms-1"></i>
               </a>
             </div>
@@ -483,46 +666,61 @@
     </div>
   </section>
 
-  <!-- Skills -->
+  <!-- Skill Tree -->
   <section id="skills" class="py-4">
     <div class="container">
       <div class="panel-box">
-        <h2 class="font-brush mb-4">SKILLS</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="font-brush mb-0">SKILL TREE</h2>
+          <span class="tag-lime">Status: Evoluindo 🚀</span>
+        </div>
         <div class="row g-3">
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(56,189,248,0.18); color:#38bdf8;"><i class="bi bi-shop"></i></div>
               <div class="small fw-bold">Trade B2B</div>
+              <div class="skill-lvl">Lv. 95</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:95%;"></div></div>
             </div>
           </div>
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(124,58,237,0.2); color:#a78bfa;"><i class="bi bi-megaphone"></i></div>
               <div class="small fw-bold">Retail Media</div>
+              <div class="skill-lvl">Lv. 90</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:90%;"></div></div>
             </div>
           </div>
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(200,255,0,0.16); color: var(--lime);"><i class="bi bi-bar-chart-line"></i></div>
               <div class="small fw-bold">KPIs &amp; BI</div>
+              <div class="skill-lvl">Lv. 85</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:85%;"></div></div>
             </div>
           </div>
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(251,146,60,0.2); color:#fb923c;"><i class="bi bi-palette"></i></div>
               <div class="small fw-bold">Criatividade</div>
+              <div class="skill-lvl">Lv. 92</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:92%;"></div></div>
             </div>
           </div>
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(16,185,129,0.2); color:#34d399;"><i class="bi bi-code-slash"></i></div>
               <div class="small fw-bold">Python</div>
+              <div class="skill-lvl">Lv. 45</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:45%;"></div></div>
             </div>
           </div>
-          <div class="col-4 col-md-2">
+          <div class="col-6 col-md-2">
             <div class="skill-tile">
               <div class="skill-icon" style="background: rgba(244,63,94,0.2); color:#fb7185;"><i class="bi bi-cpu"></i></div>
               <div class="small fw-bold">HTML / CSS</div>
+              <div class="skill-lvl">Lv. 60</div>
+              <div class="skill-meter"><div class="skill-meter-fill" style="width:60%;"></div></div>
             </div>
           </div>
         </div>
@@ -592,7 +790,7 @@
           <span class="tag-lime">05/2026 – Atual</span>
         </div>
         <p class="small mb-2" style="color: var(--muted);">Confidencial — Implantação de plataforma de mídia, Go-To-Market e dashboards de KPIs.</p>
-        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e1" aria-expanded="false">
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e1" aria-expanded="false" onclick="completeExpMission()">
           Ver atribuições <i class="bi bi-chevron-down"></i>
         </button>
         <div class="collapse mt-2" id="e1">
@@ -610,7 +808,7 @@
           <span class="tag-lime">07/2025 – 01/2026</span>
         </div>
         <p class="small mb-2" style="color: var(--muted);">Grupo GPA — Hub de Retail Media no Mercado Livre, <em>first-party data</em> e ROAS/LTV.</p>
-        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e2" aria-expanded="false">
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e2" aria-expanded="false" onclick="completeExpMission()">
           Ver atribuições <i class="bi bi-chevron-down"></i>
         </button>
         <div class="collapse mt-2" id="e2">
@@ -628,7 +826,7 @@
           <span class="tag-lime">01/2024 – 05/2025</span>
         </div>
         <p class="small mb-2" style="color: var(--muted);">Positivo Tecnologia (Securicenter) — Sell-In/Sell-Out, verbas, eventos e PDV.</p>
-        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e3" aria-expanded="false">
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e3" aria-expanded="false" onclick="completeExpMission()">
           Ver atribuições <i class="bi bi-chevron-down"></i>
         </button>
         <div class="collapse mt-2" id="e3">
@@ -646,7 +844,7 @@
           <span class="tag-lime">09/2021 – 10/2023</span>
         </div>
         <p class="small mb-2" style="color: var(--muted);">Kanguru Mostarda — Full-Funnel, SEO/SEM e dashboards de eficiência de ROI.</p>
-        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e4" aria-expanded="false">
+        <button class="exp-btn" type="button" data-bs-toggle="collapse" data-bs-target="#e4" aria-expanded="false" onclick="completeExpMission()">
           Ver atribuições <i class="bi bi-chevron-down"></i>
         </button>
         <div class="collapse mt-2" id="e4">
@@ -703,5 +901,131 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sistema de Gamificação
+    let xp = 0;
+    const maxXp = 100;
+    const state = {
+      caseDone: false,
+      expDone: false,
+      contactDone: false,
+      easterDone: false
+    };
+
+    const toastEl = document.getElementById('achievementToast');
+    const toastText = document.getElementById('achievementText');
+    let toastTimer;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+    }
+
+    function updateHUD() {
+      const pct = Math.min(100, (xp / maxXp) * 100);
+      document.getElementById('xpFill').style.width = pct + '%';
+      document.getElementById('xpText').textContent = xp + ' XP';
+
+      let lvl = 'Lv.1';
+      if (xp >= 100) lvl = 'Lv.4 🏆';
+      else if (xp >= 65) lvl = 'Lv.3';
+      else if (xp >= 30) lvl = 'Lv.2';
+      document.getElementById('lvlLabel').textContent = lvl;
+
+      const doneCount = [state.caseDone, state.expDone, state.contactDone].filter(Boolean).length;
+      document.getElementById('questCount').textContent = doneCount;
+
+      if (doneCount === 3) {
+        document.getElementById('questReward').classList.remove('d-none');
+      }
+    }
+
+    function markDone(elId) {
+      const el = document.getElementById(elId);
+      el.classList.add('done');
+      el.querySelector('i').className = 'bi bi-check-circle-fill';
+    }
+
+    function launchConfetti() {
+      const colors = ['#c8ff00', '#7c3aed', '#38bdf8', '#facc15', '#ffffff'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+        piece.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3800);
+      }
+    }
+
+    function checkAllComplete() {
+      if (state.caseDone && state.expDone && state.contactDone) {
+        launchConfetti();
+        showToast('Match Perfeito! Todas as missões concluídas!');
+      }
+    }
+
+    function completeCaseMission() {
+      if (state.caseDone) return;
+      state.caseDone = true;
+      xp += 35;
+      markDone('qCase');
+      updateHUD();
+      showToast('Explorador de Cases (+35 XP)');
+      checkAllComplete();
+    }
+
+    function completeExpMission() {
+      if (state.expDone) return;
+      state.expDone = true;
+      xp += 35;
+      markDone('qExp');
+      updateHUD();
+      showToast('Raio-X de Carreira (+35 XP)');
+      checkAllComplete();
+    }
+
+    // Detectar quando o usuário chega na seção de Contato
+    const contactObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !state.contactDone) {
+          state.contactDone = true;
+          xp += 30;
+          markDone('qContact');
+          updateHUD();
+          showToast('Futuro Parceiro (+30 XP)');
+          checkAllComplete();
+        }
+      });
+    }, { threshold: 0.4 });
+    contactObserver.observe(document.getElementById('contato'));
+
+    // Minimizar/Maximizar widget de missões
+    document.getElementById('toggleQuest').addEventListener('click', () => {
+      const widget = document.getElementById('questWidget');
+      const icon = document.getElementById('questChevron');
+      widget.classList.toggle('minimized');
+      icon.className = widget.classList.contains('minimized') ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
+    });
+
+    // Easter Egg: clicar 3 vezes no raio ao lado da foto
+    let boltClicks = 0;
+    document.getElementById('easterBolt').addEventListener('click', () => {
+      boltClicks++;
+      if (boltClicks === 3 && !state.easterDone) {
+        state.easterDone = true;
+        xp += 25;
+        updateHUD();
+        launchConfetti();
+        document.body.classList.add('matrix-flash');
+        setTimeout(() => document.body.classList.remove('matrix-flash'), 900);
+        showToast('Easter Egg Dev! (+25 XP bônus)');
+      }
+    });
+  </script>
 </body>
 </html>
